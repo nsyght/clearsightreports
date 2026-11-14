@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Reports - Login</title>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, 'Inter', sans-serif;
+    background: #f0f2f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .login-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    text-align: center;
+  }
+  .login-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 32px;
+  }
+  .login-heading {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1d20;
+    margin-bottom: 8px;
+  }
+  .login-sub {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 32px;
+    line-height: 1.5;
+  }
+  .login-btn {
+    display: inline-block;
+    background: #1a3a5c;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s;
+  }
+  .login-btn:hover { background: #142e4a; }
+  .login-footer {
+    margin-top: 32px;
+    font-size: 12px;
+    color: #adb5bd;
+  }
+</style>
+</head>
+<body>
+
+<div class="login-card">
+  <div class="login-logo">SEO Reporting</div>
+  <div class="login-heading">Your Monthly Report</div>
+  <div class="login-sub">Sign in to view your SEO performance report.</div>
+  <button class="login-btn" data-netlify-identity-open="login">Sign In</button>
+  <div class="login-footer">Access is by invitation only.</div>
+</div>
+
+<script>
+  netlifyIdentity.on('login', function(user) {
+    var roles = (user.app_metadata && user.app_metadata.roles) ? user.app_metadata.roles : [];
+
+    // Route by role
+    if (roles.some(function(r){ return r.startsWith('ers-'); })) {
+      var slug = roles.find(function(r){ return r.startsWith('ers-'); }).replace('ers-', '');
+      window.location.href = '/ers/' + slug + '/';
+    } else if (roles.some(function(r){ return r.startsWith('drs-'); })) {
+      var slug = roles.find(function(r){ return r.startsWith('drs-'); }).replace('drs-', '');
+      window.location.href = '/drs/' + slug + '/';
+    } else if (roles.some(function(r){ return r.startsWith('welcomemat-'); })) {
+      var slug = roles.find(function(r){ return r.startsWith('welcomemat-'); }).replace('welcomemat-', '');
+      window.location.href = '/welcomemat/' + slug + '/';
+    } else if (roles.includes('admin')) {
+      window.location.href = '/admin/';
+    } else {
+      alert('Your account does not have access to any reports. Contact your account manager.');
+    }
+  });
+
+  // If already logged in, redirect immediately
+  netlifyIdentity.on('init', function(user) {
+    if (user) {
+      netlifyIdentity.on('login')({ app_metadata: user.app_metadata });
+    }
+  });
+</script>
+
+</body>
+</html>

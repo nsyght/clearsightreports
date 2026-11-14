@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jump Around Party Rentals - SEO Report</title>
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, 'Inter', sans-serif;
+    background: #f0f2f5;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Portal shell header - ERS branded */
+  .portal-header {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 0 24px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    border-bottom: 3px solid #e85d2f;
+    z-index: 10;
+  }
+
+  .portal-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .portal-brand {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+  }
+
+  .portal-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .portal-client {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .portal-period {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-left: 10px;
+  }
+
+  .portal-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .portal-user {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  .portal-logout {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.65);
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 4px;
+    padding: 4px 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .portal-logout:hover {
+    color: #fff;
+    border-color: rgba(255,255,255,0.5);
+  }
+
+  /* Report iframe fills the rest */
+  .report-frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* Auth gate - shown before login check completes */
+  .auth-gate {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="portal-header">
+  <div class="portal-header-left">
+    <div class="portal-brand">ERS</div>
+    <div class="portal-divider"></div>
+    <div>
+      <span class="portal-client">Jump Around Party Rentals</span>
+      <span class="portal-period" id="report-period">Loading...</span>
+    </div>
+  </div>
+  <div class="portal-header-right">
+    <span class="portal-user" id="portal-user-email"></span>
+    <button class="portal-logout" onclick="netlifyIdentity.logout()">Sign Out</button>
+  </div>
+</div>
+
+<div class="auth-gate" id="auth-gate">Verifying access...</div>
+<iframe
+  class="report-frame"
+  id="report-frame"
+  src=""
+  style="display:none;"
+  title="Jump Around Party Rentals SEO Report"
+  sandbox="allow-scripts allow-same-origin allow-popups allow-forms"
+></iframe>
+
+<script>
+  // Artifact URL -- update this each month when a new artifact is published
+  var REPORT_URL = 'https://claude.ai/artifact/APjJnft3f5g8Joji3q51qU';
+  var REPORT_PERIOD = 'October 2026';
+
+  var allowedRoles = ['admin', 'ers-jump-around-party-rentals', 'ers-client'];
+
+  function hasAccess(user) {
+    if (!user) return false;
+    var roles = (user.app_metadata && user.app_metadata.roles) ? user.app_metadata.roles : [];
+    return roles.some(function(r) { return allowedRoles.indexOf(r) > -1; });
+  }
+
+  function showReport(user) {
+    document.getElementById('auth-gate').style.display = 'none';
+    document.getElementById('report-frame').src = REPORT_URL;
+    document.getElementById('report-frame').style.display = 'block';
+    document.getElementById('report-period').textContent = REPORT_PERIOD;
+    if (user && user.email) {
+      document.getElementById('portal-user-email').textContent = user.email;
+    }
+  }
+
+  function denyAccess() {
+    document.getElementById('auth-gate').innerHTML =
+      '<div style="text-align:center;">' +
+      '<div style="font-size:16px;font-weight:600;color:#1a1d20;margin-bottom:8px;">Access Denied</div>' +
+      '<div style="font-size:14px;color:#6c757d;">Your account does not have permission to view this report.<br>Contact your account manager for access.</div>' +
+      '</div>';
+  }
+
+  netlifyIdentity.on('init', function(user) {
+    if (!user) {
+      window.location.href = '/';
+    } else if (hasAccess(user)) {
+      showReport(user);
+    } else {
+      denyAccess();
+    }
+  });
+
+  netlifyIdentity.on('logout', function() {
+    window.location.href = '/';
+  });
+</script>
+
+</body>
+</html>
