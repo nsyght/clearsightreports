@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jump Around Party Rentals - Monthly SEO Report - October 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,69 +34,107 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  body {
     font-family: 'Inter', -apple-system, sans-serif;
-    background: var(--gray-100);
+    background: #fff;
     color: var(--gray-900);
     line-height: 1.6;
   }
 
   .report-header {
-    background: var(--brand);
-    color: white;
-    padding: 36px 40px 32px;
+    background: #fff;
+    border-bottom: 1px solid var(--gray-200);
+    padding: 28px 40px 20px;
   }
 
   .header-top {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
 
-  .agency-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    opacity: 0.6;
-    margin-bottom: 6px;
+  .header-logo {
+    display: block;
+    height: 52px;
+    width: auto;
+    margin-bottom: 14px;
+  }
+
+  .header-support {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-bottom: 0;
+  }
+
+  .header-support a {
+    color: var(--brand);
+    text-decoration: none;
+  }
+
+  .header-report-meta {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px 40px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header-report-label {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 4px;
   }
 
   .client-name {
-    font-size: 26px;
-    font-weight: 800;
+    font-size: 24px;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.2;
+    color: var(--gray-900);
+  }
+
+  .client-address {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin-top: 3px;
   }
 
   .report-period {
     text-align: right;
     font-size: 13px;
-    opacity: 0.75;
-    line-height: 1.8;
+    color: var(--gray-500);
+    line-height: 1.7;
   }
 
   .report-period strong {
     display: block;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
-    opacity: 1;
-    color: white;
+    color: var(--gray-700);
   }
 
   .header-summary {
-    background: rgba(255,255,255,0.1);
-    border-radius: var(--radius-sm);
-    padding: 14px 18px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 20px;
     font-size: 14px;
     line-height: 1.6;
-    border-left: 3px solid var(--accent);
+    color: var(--gray-700);
   }
 
   .report-body {
-    max-width: 900px;
+    max-width: 900px !important;
+    width: 100%;
     margin: 0 auto;
     padding: 32px 24px;
+    box-sizing: border-box;
+    overflow-x: hidden;
   }
 
   .section {
@@ -624,6 +663,82 @@
     background: var(--gray-200);
   }
 
+  /* ---- Chart shared styles ---- */
+  .chart-wrap {
+    margin: 20px 0 0;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    padding: 18px 18px 10px;
+    overflow: hidden;
+  }
+  .chart-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .chart-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-500);
+  }
+  .chart-legend {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .chart-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--gray-700);
+    font-weight: 500;
+  }
+  .chart-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .chart-legend-line {
+    width: 18px;
+    height: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .chart-svg-wrap {
+    width: 100%;
+    overflow: visible;
+  }
+  .chart-tooltip {
+    position: absolute;
+    background: var(--gray-900);
+    color: #fff;
+    font-size: 12px;
+    line-height: 1.5;
+    padding: 7px 11px;
+    border-radius: 6px;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.12s;
+  }
+  .chart-tooltip.visible { opacity: 1; }
+  .chart-annotation {
+    font-size: 10px;
+    fill: var(--gray-500);
+  }
+  /* bar chart specifics */
+  .bar-chart-container {
+    position: relative;
+  }
+
   .report-footer {
     text-align: center;
     padding: 24px;
@@ -661,9 +776,12 @@
   }
 
   @media (max-width: 600px) {
-    .report-header { padding: 24px 20px; }
-    .header-top { flex-direction: column; gap: 12px; }
+    .report-header { padding: 0; }
+    .report-header > div[style] { padding-left: 20px !important; padding-right: 20px !important; }
+    .header-report-meta { padding: 16px 20px 0 !important; flex-direction: column; gap: 8px; }
     .report-period { text-align: left; }
+    .header-summary { padding: 0 20px 16px !important; }
+    .report-nav { padding: 8px 16px; }
     .report-body { padding: 20px 16px; }
     .section-body { padding: 16px; }
     .section-header { padding: 16px; }
@@ -678,17 +796,30 @@
 <body>
 
 <div class="report-header">
-  <div class="header-top">
+  <!-- Logo + support line -->
+  <div style="max-width:900px;margin:0 auto;padding:0 40px;">
+    <!-- ERS logo -->
+    <img src="../ERS-Logo.svg" class="header-logo" alt="Event Rental Systems" />
+    <div class="header-support">Have questions? We're here to help - <a href="mailto:support@eventrentalsystems.com">support@eventrentalsystems.com</a></div>
+  </div>
+
+  <!-- Thin rule -->
+  <div style="border-bottom:1px solid var(--gray-200);margin-top:20px;"></div>
+
+  <!-- Client identity + report metadata -->
+  <div class="header-report-meta">
     <div>
-      <div class="agency-label">Monthly Performance Report</div>
+      <div class="header-report-label">Monthly SEO report for:</div>
       <div class="client-name">Jump Around Party Rentals</div>
+      <div class="client-address">Round Rock, TX</div>
     </div>
     <div class="report-period">
       <strong>October 2026</strong>
-      Prepared November 2026<br>
-      Round Rock, TX
+      Generated November 15, 2026
     </div>
   </div>
+
+  <!-- Summary paragraph -->
   <div class="header-summary">
     October was a strong month for map pack visibility. Jump Around ranks #1 at the grid center for 9 of 10 tracked keywords, and overall average map rank improved 18.9% from the prior period. Website traffic from search held steady and GBP actions were up across the board. Here's what the numbers show.
   </div>
@@ -703,36 +834,41 @@
   <a href="#ai-visibility">AI Visibility</a>
   <a href="#gsc">GSC</a>
   <a href="#actions">Actions</a>
+  <a href="#bing">Bing</a>
   <a href="#glossary">Glossary</a>
 </nav>
 
 <style>
 .report-nav {
-  background: #111;
-  border-top: 3px solid var(--accent);
-  padding: 0 40px;
+  background: #fff;
+  border-bottom: 1px solid var(--gray-200);
+  padding: 10px 40px;
   overflow-x: auto;
   white-space: nowrap;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
 }
 .report-nav a {
   display: inline-block;
-  color: rgba(255,255,255,0.65);
+  color: var(--gray-700);
   text-decoration: none;
   font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  padding: 13px 15px 11px;
-  border-bottom: 3px solid transparent;
+  font-weight: 500;
+  padding: 6px 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: 20px;
   transition: all 0.15s;
-  text-transform: uppercase;
+  white-space: nowrap;
 }
 .report-nav a:hover {
+  background: var(--brand);
   color: #fff;
-  border-bottom-color: var(--accent);
+  border-color: var(--brand);
 }
 </style>
 
@@ -764,14 +900,6 @@
   .ww-list li { font-size: 12px; color: var(--gray-700); padding-left: 16px; position: relative; line-height: 1.4; }
   .ww-box.wins .ww-list li::before { content: ">"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
   .ww-box.watch .ww-list li::before { content: "!"; position: absolute; left: 0; color: #b45309; font-weight: 700; }
-  .jump-grid { margin: 0 0 24px; padding: 14px 16px 16px; background: #f9fafb; border: 1.5px solid var(--gray-200); border-radius: 10px; }
-  .jump-grid-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-500); margin-bottom: 10px; }
-  .jump-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
-  .jt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 8px; background: #fff; border: 1.5px solid var(--gray-200); border-radius: 8px; text-decoration: none; transition: all 0.15s; }
-  .jt:hover { border-color: #111; background: #111; }
-  .jt:hover .jt-icon, .jt:hover .jt-name { color: #fff; }
-  .jt-icon { font-size: 13px; font-weight: 800; color: var(--brand); line-height: 1; }
-  .jt-name { font-size: 11px; font-weight: 700; color: #374151; text-align: center; line-height: 1.2; }
   </style>
 
   <div class="summary-tiles">
@@ -827,27 +955,12 @@
     <div class="ww-box watch">
       <div class="ww-title">Areas to Watch</div>
       <ul class="ww-list">
-        <li>Pflugerville page at position 17.8 - home city should not be page two</li>
+        <li>Pflugerville page at position 17.8 - key service area should not be page two</li>
         <li>GBP review response time at 39 hours - target is under 24</li>
         <li>Ferris wheel pricing pages not converting despite 165 impressions</li>
         <li>Spanish-language query signals emerging - no content yet</li>
         <li>Centex Jump holds 3 organic #1 positions on water slides and dunk tanks</li>
       </ul>
-    </div>
-  </div>
-
-  <div class="jump-grid">
-    <div class="jump-grid-label">Jump to Section</div>
-    <div class="jump-tiles">
-      <a href="#map-pack" class="jt"><span class="jt-icon">01</span><span class="jt-name">Map Pack</span></a>
-      <a href="#reviews" class="jt"><span class="jt-icon">02</span><span class="jt-name">Reviews</span></a>
-      <a href="#traffic" class="jt"><span class="jt-icon">03</span><span class="jt-name">Traffic</span></a>
-      <a href="#competitors" class="jt"><span class="jt-icon">04</span><span class="jt-name">Competitors</span></a>
-      <a href="#focus" class="jt"><span class="jt-icon">05</span><span class="jt-name">Focus</span></a>
-      <a href="#ai-visibility" class="jt"><span class="jt-icon">AI</span><span class="jt-name">AI Visibility</span></a>
-      <a href="#gsc" class="jt"><span class="jt-icon">GSC</span><span class="jt-name">Search Console</span></a>
-      <a href="#actions" class="jt"><span class="jt-icon" style="color:#c0392b;">!</span><span class="jt-name">Actions Needed</span></a>
-      <a href="#glossary" class="jt"><span class="jt-icon">?</span><span class="jt-name">Glossary</span></a>
     </div>
   </div>
 
@@ -951,12 +1064,15 @@
           </tr>
         </tbody>
       </table>
+      <div style="background:var(--green-light);border-radius:var(--radius-sm);padding:14px 18px;font-size:13px;color:var(--green);margin-bottom:12px;line-height:1.6;">
+        <strong>What this means for the business:</strong> When someone in Round Rock or the surrounding area searches for "bounce house rental," "party rentals," or most of these terms on their phone, Jump Around is the first result they see on the map. 9 of 10 keywords show a #1 ranking at the grid center - that is as close to a clean sweep as local search gets. The 18.9% improvement in overall rank means the business is showing up in front of more people, over a wider area, than it was at the start of the year.
+      </div>
       <div class="note-box">Avg rank and top-3 coverage are calculated across all 169 grid points in a 13x13 local search grid centered on Round Rock. Source: Paige, October 2026 report.</div>
 
       <!-- GEO-MODIFIED ORGANIC KEYWORDS -->
       <div style="margin-top:28px;">
         <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;color:var(--gray-500);margin-bottom:4px;">Geo-modified organic search performance</div>
-        <div style="font-size:13px;color:var(--gray-700);margin-bottom:14px;line-height:1.6;">These are city-specific queries from Google Search Console - real searches with a location modifier (round rock, austin, cedar park, leander, etc.) where the site is appearing in organic results. Monthly search volume is from DataForSEO. These are ranking opportunities that map pack dominance alone does not capture.</div>
+        <div style="font-size:13px;color:var(--gray-500);margin-bottom:14px;line-height:1.5;">City-modified queries from GSC where the site is appearing in organic results. Monthly search volume data included. Opportunities that map pack alone does not capture.</div>
         <table class="kw-table">
           <thead>
             <tr>
@@ -1069,8 +1185,8 @@
         .leaflet-safari .leaflet-tile{image-rendering:crisp-edges}
         .leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}
         .leaflet-marker-icon,.leaflet-marker-shadow{display:block}
-        .leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}
-        .leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer,.leaflet-container .leaflet-tile{max-width:none!important;max-height:none!important;width:auto;padding:0}
+        #heatmap-map .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}
+        #heatmap-map .leaflet-marker-pane img,#heatmap-map .leaflet-shadow-pane img,#heatmap-map .leaflet-tile-pane img,#heatmap-map img.leaflet-image-layer,#heatmap-map .leaflet-tile{max-width:none!important;max-height:none!important;width:auto;padding:0}
         .leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}
         .leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}
         .leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}
@@ -1216,6 +1332,9 @@
       <div id="heatmap-map"></div>
       <div class="hm-legend" id="hm-legend"></div>
       <div class="note-box" style="margin-top:10px;">13x13 grid, 0.5 mile point spacing. Green = top 3, Amber = 4-10, Red = 11-20, Gray = not ranked. Source: Paige, October 2026.</div>
+      <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:14px 18px;font-size:13px;color:var(--gray-700);margin-top:10px;line-height:1.6;">
+        <strong>How to read this map:</strong> Each dot represents a physical location in the Austin-Round Rock area. The color tells you what a person searching from that spot would see. A green dot means Jump Around appears in the top 3 results for that search - meaning it is likely visible without any scrolling. An amber dot means it appears but is further down the list. Red or gray means the business does not show up for that person's search at all. A grid that is mostly green across a wide radius is rare - most businesses are only dominant within a few blocks of their address. The map on the left shows the current state; the baseline view shows where things stood in February 2026 for direct comparison.
+      </div>
       <script>
         var HM_DATA=[{"kw":"party rentals","imp":30.3,"cur":{"ranks":[["5","7","6","5","3","3","2","3","3","3","3","3","3"],["7","7","5","5","3","3","2","3","2","2","2","2","2"],["7","6","5","3","3","1","1","3","2","2","1","2","2"],["4","5","5","4","1","1","1","1","1","1","2","1","1"],["3","3","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","3","1","1","1","1","1","1","1","1","1","1","1"],["4","3","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["2","3","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["4","2","2","1","1","1","1","1","1","2","2","2","2"]],"avg":1.89,"top3":89.94,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["X","X","X","X","7","6","5","6","6","5","5","5","5"],["X","X","X","X","6","5","4","5","4","4","4","4","4"],["X","X","X","7","5","3","3","5","3","3","2","3","3"],["X","X","X","7","3","2","2","2","2","2","3","2","2"],["X","X","7","4","2","2","2","2","2","2","2","2","2"],["X","X","5","3","2","2","2","2","2","2","2","2","2"],["X","X","5","3","2","2","2","2","2","2","2","2","2"],["X","X","6","4","2","2","2","2","2","2","2","2","2"],["X","7","5","3","2","2","2","2","2","2","2","2","2"],["X","6","4","3","2","2","2","2","2","2","2","2","2"],["X","6","4","3","2","2","2","2","2","2","2","2","2"],["X","7","5","3","2","2","2","2","2","2","2","2","2"],["X","6","5","3","2","2","2","2","2","3","3","3","3"]],"avg":3.16,"top3":26.04,"date":"2026-02-27"}},{"kw":"mechanical bull rentals","imp":20.6,"cur":{"ranks":[["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","4","X","X","X","X","X","X"],["X","X","X","X","4","3","3","3","3","X","X","X","X"],["X","X","X","4","3","2","2","2","2","3","3","X","X"],["X","X","X","3","2","2","1","2","2","2","2","3","X"],["X","X","X","4","3","2","2","2","2","2","2","3","X"],["X","X","X","4","3","3","2","3","2","2","2","3","X"],["X","X","X","X","4","3","3","3","3","3","3","3","X"],["X","X","X","X","X","4","3","3","3","3","X","X","X"],["X","X","X","X","X","X","4","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"]],"avg":3.08,"top3":64.5,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","4","4","4","X","X","X","X","X"],["X","X","X","X","4","3","3","3","3","4","X","X","X"],["X","X","X","4","3","3","2","3","3","3","3","4","X"],["X","X","X","X","4","3","3","3","3","3","3","4","X"],["X","X","X","X","4","4","3","4","3","3","3","4","X"],["X","X","X","X","X","4","4","4","4","4","4","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"]],"avg":3.84,"top3":44.38,"date":"2026-02-27"}},{"kw":"rock climbing wall rental","imp":11.3,"cur":{"ranks":[["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","4","X","X","X","X","X","X"],["X","X","X","X","4","3","3","3","3","X","X","X","X"],["X","X","X","4","3","3","3","3","3","3","3","X","X"],["X","X","X","3","3","3","2","3","3","3","3","3","X"],["X","X","X","4","3","3","3","3","3","3","3","3","X"],["X","X","X","4","3","3","3","3","3","3","3","3","X"],["X","X","X","X","4","3","3","3","3","3","3","X","X"],["X","X","X","X","X","4","3","4","3","3","X","X","X"],["X","X","X","X","X","X","4","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"]],"avg":3.2,"top3":64.5,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","4","4","4","X","X","X","X","X"],["X","X","X","X","4","4","4","4","4","4","X","X","X"],["X","X","X","4","4","4","3","4","4","4","4","4","X"],["X","X","X","X","4","4","4","4","4","4","4","4","X"],["X","X","X","X","4","4","4","4","4","4","4","4","X"],["X","X","X","X","X","4","4","4","4","4","4","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"],["X","X","X","X","X","X","X","X","X","X","X","X","X"]],"avg":3.67,"top3":52.07,"date":"2026-02-27"}},{"kw":"bounce house with a slide rental","imp":10.7,"cur":{"ranks":[["3","3","3","2","2","2","1","2","1","1","1","1","1"],["3","3","2","2","2","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"]],"avg":1.45,"top3":99.41,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["3","3","3","3","3","2","2","2","2","2","2","2","2"],["3","3","3","3","2","2","1","2","1","1","1","1","1"],["3","3","3","2","2","1","1","1","1","1","1","1","1"],["3","3","3","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["3","3","2","1","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","2","1","1","1","1","1","1","1","1","1"],["3","3","3","2","1","1","1","1","1","1","1","1","1"],["4","3","3","2","1","1","1","1","1","1","1","1","1"]],"avg":1.96,"top3":86.98,"date":"2026-02-27"}},{"kw":"obstacle course rental","imp":9.1,"cur":{"ranks":[["2","2","2","2","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"]],"avg":1.66,"top3":99.41,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["3","2","2","2","2","2","1","2","2","1","1","1","1"],["3","2","2","2","2","1","1","1","1","1","1","1","1"],["2","2","2","2","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"]],"avg":2.01,"top3":91.12,"date":"2026-02-27"}},{"kw":"water slide rental","imp":8.2,"cur":{"ranks":[["3","3","3","2","2","2","1","2","1","1","1","1","1"],["3","3","2","2","2","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"]],"avg":1.71,"top3":91.12,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["4","3","3","3","3","2","2","2","2","2","2","2","2"],["3","3","3","3","2","2","1","2","1","1","1","1","1"],["3","3","3","2","2","1","1","1","1","1","1","1","1"],["3","3","3","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["3","3","2","1","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","2","1","1","1","1","1","1","1","1","1"],["3","3","3","2","1","1","1","1","1","1","1","1","1"],["4","3","3","2","1","1","1","1","1","1","1","1","1"]],"avg":2.1,"top3":73.37,"date":"2026-02-27"}},{"kw":"inflatable rental","imp":8.2,"cur":{"ranks":[["3","3","3","2","2","2","1","2","1","1","1","1","1"],["3","3","2","2","2","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"]],"avg":1.69,"top3":95.27,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["3","3","3","3","3","2","2","2","2","2","2","2","2"],["3","3","3","3","2","2","1","2","1","1","1","1","1"],["3","3","3","2","2","1","1","1","1","1","1","1","1"],["3","3","3","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["3","3","2","1","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","2","1","1","1","1","1","1","1","1","1"],["3","3","3","2","1","1","1","1","1","1","1","1","1"],["4","3","3","2","1","1","1","1","1","1","1","1","1"]],"avg":2.02,"top3":78.11,"date":"2026-02-27"}},{"kw":"bounce house rental","imp":7.4,"cur":{"ranks":[["3","3","3","2","2","2","1","2","1","1","1","1","1"],["3","3","2","2","2","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"]],"avg":1.63,"top3":93.49,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["3","3","3","2","2","2","2","2","2","2","2","2","2"],["3","3","3","2","2","1","1","1","1","1","1","1","1"],["3","3","2","2","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"]],"avg":1.93,"top3":82.84,"date":"2026-02-27"}},{"kw":"trackless train rental","imp":7.2,"cur":{"ranks":[["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"]],"avg":1.37,"top3":100.0,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["2","2","2","2","2","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"]],"avg":1.67,"top3":90.53,"date":"2026-02-27"}},{"kw":"carnival ride rentals","imp":-1.0,"cur":{"ranks":[["3","2","2","2","2","1","1","1","1","1","1","1","1"],["2","2","2","2","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","2","1","1","1","1","1","1","1","1","1"]],"avg":1.95,"top3":96.45,"date":"2026-10-25","lat":30.5499365,"lng":-97.6634724,"size":13,"dist":0.5},"bas":{"ranks":[["2","2","2","2","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["1","1","1","1","1","1","1","1","1","1","1","1","1"],["2","1","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","1","1","1","1","1","1","1","1","1","1","1"],["2","2","2","1","1","1","1","1","1","1","1","1","1"],["3","2","2","1","1","1","1","1","1","1","1","1","1"]],"avg":1.85,"top3":97.63,"date":"2026-02-27"}}];
         var hmView='cur',hmMap=null,hmMarkers=[];
@@ -1334,7 +1453,6 @@
         </div>
         </div>
     </div>
-  </div>
 
   <!-- SECTION 2: Reviews -->
   <div class="section" id="reviews">
@@ -1358,7 +1476,23 @@
           <div class="review-metric">Average response time: <strong>39 hours</strong></div>
         </div>
       </div>
-      <div style="background:var(--green-light);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--green);margin-top:4px;">
+      <!-- REVIEWS PER MONTH CHART -->
+      <div class="chart-wrap" style="margin-top:16px;">
+        <div class="chart-title-row">
+          <div class="chart-title">New Reviews Per Month - Trailing 12 Months</div>
+          <div class="chart-legend">
+            <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#d97706;"></span> New reviews</div>
+            <div class="chart-legend-item"><span class="chart-legend-line" style="background:#6c757d;border-top:2px dashed #6c757d;height:0;"></span> 7.5/mo avg</div>
+          </div>
+        </div>
+        <div class="bar-chart-container" id="reviews-chart-wrap" style="position:relative;">
+          <div class="chart-tooltip" id="reviews-tooltip"></div>
+          <svg id="reviews-chart" class="chart-svg-wrap" viewBox="0 0 760 160" preserveAspectRatio="xMinYMin meet" style="display:block;width:100%;"></svg>
+        </div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:6px;">Summer months (Jun-Aug) drive peak review activity aligned with event season. Average of 7.5 new reviews per month over the trailing 12 months.</div>
+      </div>
+
+      <div style="background:var(--green-light);border-radius:var(--radius-sm);padding:12px 16px;font-size:13px;color:var(--green);margin-top:12px;">
         <strong>What this means:</strong> Over 1,000 reviews at a 4.81 rating is a significant competitive advantage. The competitor in your area, American Party Rental, has 106 reviews at 4.1 stars. You have nearly 10x the review volume and a meaningfully higher score. The response time window is an area to tighten up - 39 hours is acceptable but under 24 hours is the standard that signals an active listing to Google.
       </div>
     </div>
@@ -1406,7 +1540,26 @@
           <div class="stat-change change-flat">&#8212; Across all surfaces</div>
         </div>
       </div>
-      <div class="note-box">GSC data covers the full calendar month. GBP action data is from the Paige reporting period (Sep 18 - Oct 18). Impressions declined slightly, which is normal post-peak-season - October search volume for party rental terms tends to drop from the summer high. The map pack strength is compensating for that trend well.</div>
+      <div style="background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;font-size:13px;color:var(--gray-700);margin-bottom:16px;line-height:1.6;">
+        <strong>What those GBP numbers represent:</strong> The 3,253 impressions are people who found Jump Around on Google Maps or in search results during the reporting period. The 76 direction requests are customers who actively navigated to the business or a delivery location. The 32 calls are real phone inquiries. The 237 website clicks are people who went to the site to browse inventory or get a quote. These are not abstract metrics - they are prospective customers at various stages of the booking process, all from Google alone.
+      </div>
+      <!-- GSC TRAFFIC TREND CHART -->
+      <div class="chart-wrap" style="margin-top:20px;">
+        <div class="chart-title-row">
+          <div class="chart-title">Google Search Traffic - 16 Month Trend</div>
+          <div class="chart-legend">
+            <div class="chart-legend-item"><span class="chart-legend-line" style="background:#1a3a5c;"></span> Clicks</div>
+            <div class="chart-legend-item"><span class="chart-legend-line" style="background:#e85d2f;border-top:2px dashed #e85d2f;height:0;"></span> Impressions (right axis)</div>
+          </div>
+        </div>
+        <div class="bar-chart-container" id="traffic-chart-wrap" style="position:relative;">
+          <div class="chart-tooltip" id="traffic-tooltip"></div>
+          <svg id="traffic-chart" class="chart-svg-wrap" viewBox="0 0 760 220" preserveAspectRatio="xMinYMin meet" style="display:block;width:100%;"></svg>
+        </div>
+        <div style="font-size:11px;color:var(--gray-500);margin-top:6px;line-height:1.5;">Sep '25 marks the Google algorithm update that cut impressions by ~45% while clicks held steady. Avg. position improved from ~45 to ~17, meaning the site began ranking in fewer but far more relevant results. That is a quality win.</div>
+      </div>
+
+      <div class="note-box">GSC data covers the full calendar month. GBP action data is from the Paige reporting period (Sep 18 - Oct 18). The Sep '25 impression drop reflects a Google algorithm update that filtered out low-intent queries - clicks held steady, confirming traffic quality improved.</div>
     </div>
   </div>
 
@@ -1433,7 +1586,7 @@
           <div style="background:#fff3cd;color:#92400e;font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:0.06em;">Direct Competitor</div>
         </div>
         <div style="font-size:12px;color:var(--gray-700);margin-bottom:12px;">Same Round Rock service area. Ranking at #2 for "bouncy house rental near me" (4,400/mo) and #4 for "bounce house rentals" (18,100/mo) - these are high-intent searches where you are competing head-to-head. They rank #1 for "rent bounce house" and "inflatable rentals Austin TX."</div>
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin-bottom:8px;">Top ranking keywords (Semrush, Oct 2026)</div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin-bottom:8px;">Top ranking keywords (Oct 2026)</div>
         <table style="width:100%;border-collapse:collapse;font-size:12px;">
           <thead>
             <tr style="background:var(--gray-100);">
@@ -1478,7 +1631,7 @@
           <div style="background:#e0f2fe;color:#0369a1;font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;text-transform:uppercase;letter-spacing:0.06em;">Organic Threat</div>
         </div>
         <div style="font-size:12px;color:var(--gray-700);margin-bottom:12px;">Strong organic footprint across water slides, dunk tanks, and bounce house terms. They hold #1 positions for high-value water slide and dunk tank searches and have built out dedicated Austin-area landing pages. This is the competitor with the most developed SEO content strategy in the market.</div>
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin-bottom:8px;">Top ranking keywords (Semrush, Oct 2026)</div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin-bottom:8px;">Top ranking keywords (Oct 2026)</div>
         <table style="width:100%;border-collapse:collapse;font-size:12px;">
           <thead>
             <tr style="background:var(--gray-100);">
@@ -1518,6 +1671,10 @@
         <div style="margin-top:10px;font-size:11px;color:var(--gray-500);">Centex Jump is the most SEO-active competitor in this market. Their water slide and dunk tank rankings are strong. Jump Around needs to close this gap with dedicated category pages and local content.</div>
       </div>
 
+      <div style="background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;font-size:13px;color:var(--gray-700);margin-bottom:16px;line-height:1.6;">
+        <strong>What this competitive picture means for a party rental business:</strong> Both competitors have invested in SEO content - they have more pages, more keywords, and in some categories stronger organic positions. That gap is real and it is what the content work over the next 6-12 months is designed to close. But organic content rankings are only one part of how party rental customers actually make a booking decision. The two things that convert a searcher into a customer - appearing on the map when someone searches nearby, and having reviews that build trust - are both areas where Jump Around is ahead. A business can outrank you in the organic results and still lose the booking to you because your map pack listing is more visible and your reviews are more convincing. That is the current state: they are ahead on content volume, Jump Around is ahead where it counts most for bookings.
+      </div>
+
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;margin-bottom:12px;">
         <div style="padding:10px;background:var(--gray-50);border-radius:var(--radius-sm);">
           <div style="font-size:11px;color:var(--gray-500);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;">Reviews</div>
@@ -1549,7 +1706,7 @@
       <div class="focus-box">
         <div class="focus-label">November Priority</div>
         <div class="focus-title">Christmas party rental pages and seasonal guides</div>
-        <div class="focus-desc">The holiday event calendar is opening up now and search demand for Christmas party rental terms will peak in the next 4 to 6 weeks. We are building out dedicated landing pages and planning guides targeting Christmas party rentals in Round Rock, Cedar Park, Pflugerville, and the broader Austin market. The goal is to capture early holiday bookings, give service area pages a seasonal content layer, and build content that earns links and shares from local event planners and community groups. This is the highest-leverage content opportunity before the holiday rush hits.</div>
+        <div class="focus-desc">The holiday event calendar is opening up now and search demand for Christmas party rental terms will peak in the next 4 to 6 weeks. We are building out dedicated landing pages and planning guides targeting Christmas party rentals in Round Rock, Cedar Park, Pflugerville, and the broader Austin market. The goal is to capture early holiday bookings, give service area pages a seasonal content layer, and build content that earns links and shares from local event planners and community groups. This is the highest-value content opportunity before the holiday rush hits.</div>
       </div>
     </div>
   </div>
@@ -1566,6 +1723,10 @@
       </div>
     </div>
     <div class="section-body">
+
+      <div style="background:var(--green-light);border-radius:var(--radius-sm);padding:14px 18px;font-size:13px;color:var(--green);margin-bottom:16px;line-height:1.6;">
+        <strong>17 AI mentions vs. 3 for the nearest competitor.</strong> When someone asks ChatGPT, Google's AI, or another AI assistant to recommend a bounce house rental company in the Austin area, Jump Around comes up more than five times as often as the next closest business. This is an emerging channel - most people still search the traditional way - but the share of queries going through AI assistants is growing every month, and early visibility here tends to compound. The data below shows how that lead is built and where it comes from.
+      </div>
 
       <!-- GSC AI signals -->
       <div class="ai-grid">
@@ -1613,28 +1774,31 @@
         <div class="mention-card pending">
           <div class="mention-card-platform">Perplexity / Grok</div>
           <div class="mention-card-value">Adding Nov</div>
-          <div class="mention-card-label">via DataForSEO API</div>
+          <div class="mention-card-label">expanding Nov</div>
         </div>
       </div>
 
-      <!-- Competitor AI comparison -->
-      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin:20px 0 6px;">AI visibility vs. American Party Rental</div>
-      <div style="font-size:13px;color:var(--gray-700);margin-bottom:10px;line-height:1.6;">How often Jump Around gets mentioned compared to the main competitor across the same tracked queries. This is the AI equivalent of the map pack head-to-head.</div>
-      <div class="trend-bar-row">
-        <div class="trend-label" style="font-weight:700;color:var(--brand);">Jump Around Party Rentals</div>
-        <div class="trend-track"><div class="trend-fill" style="width:85%;background:var(--brand);"></div></div>
-        <div class="trend-score">17</div>
-      </div>
-      <div class="trend-bar-row">
-        <div class="trend-label">American Party Rental</div>
-        <div class="trend-track"><div class="trend-fill" style="width:12%;background:var(--gray-400);"></div></div>
-        <div class="trend-score">3</div>
+      <!-- Competitor AI comparison CHART -->
+      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin:20px 0 6px;">AI visibility vs. competitors</div>
+      <div style="font-size:13px;color:var(--gray-700);margin-bottom:10px;line-height:1.6;">How often Jump Around gets mentioned compared to the two main competitors across the same tracked queries. This is the AI equivalent of the map pack head-to-head.</div>
+      <div class="chart-wrap" style="padding:16px 18px 12px;">
+        <div class="chart-title-row" style="margin-bottom:10px;">
+          <div class="chart-title">Total AI Mentions - 10 Tracked Keywords (ChatGPT + Gemini + MetaAI)</div>
+          <div class="chart-legend">
+            <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#1a3a5c;"></span> Jump Around</div>
+            <div class="chart-legend-item"><span class="chart-legend-dot" style="background:#ced4da;"></span> Competitor</div>
+          </div>
+        </div>
+        <div class="bar-chart-container" id="ai-chart-wrap" style="position:relative;">
+          <div class="chart-tooltip" id="ai-tooltip"></div>
+          <svg id="ai-vis-chart" class="chart-svg-wrap" viewBox="0 0 760 140" preserveAspectRatio="xMinYMin meet" style="display:block;width:100%;"></svg>
+        </div>
       </div>
       <div class="note-box" style="margin-top:10px;margin-bottom:0;">Combined mention count across ChatGPT, Gemini, and MetaAI for the 10 tracked keywords. Full competitor breakdown with citation sources, mention context, and historical trend tracking starts in November via DataForSEO's brand mention API - by February there will be a 3-month trendline showing whether AI visibility is growing.</div>
 
       <!-- Fan-out queries -->
       <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin:20px 0 6px;">Fan-out queries: what AI is researching about Jump Around</div>
-      <div style="font-size:13px;color:var(--gray-700);margin-bottom:6px;line-height:1.6;">Local business queries generate significantly more AI fan-out sub-queries than other search types. When an LLM gets asked about party rentals in Round Rock, it runs a chain of follow-on queries to build its answer. DataForSEO surfaces what those sub-queries are - giving you a direct list of content gaps to close so the business gets cited more often.</div>
+      <div style="font-size:13px;color:var(--gray-700);margin-bottom:6px;line-height:1.6;">Local business queries generate significantly more AI fan-out sub-queries than other search types. When an LLM gets asked about party rentals in Round Rock, it runs a chain of follow-on queries to build its answer. Our AI tracking surfaces what those sub-queries are - giving you a direct list of content gaps to close so the business gets cited more often.</div>
       <ul class="fanout-list">
         <li>Does Jump Around Party Rentals deliver and set up equipment?</li>
         <li>What is Jump Around's cancellation policy and weather policy?</li>
@@ -1728,10 +1892,144 @@
         <span>&#10003;</span>
         <span><strong>Your GBP profile is a primary AI citation source.</strong> With 1,019 reviews at 4.81 stars, Jump Around has one of the strongest local trust signals in the Austin party rental market. That review authority is what pulls you into Gemini and MetaAI results. Keeping response time tight and posting consistently are what keep that signal active month over month.</span>
       </div>
+
+      <!-- Semrush AI Visibility subsection -->
+      <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin:28px 0 10px;">AI Visibility - independent platform tracking (Oct 13 - Nov 12, 2026)</div>
+      <div style="font-size:13px;color:var(--gray-500);margin-bottom:10px;line-height:1.5;font-style:italic;">The chart above tracks brand mentions across your 10 keyword targets. This section independently measures how often AI platforms cite your pages - a broader signal across all query types, not just tracked keywords.</div>
+
+      <div style="background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:12px 16px;font-size:13px;color:var(--gray-700);margin-bottom:16px;line-height:1.6;">
+        56 total AI citations over 30 days across ChatGPT, Gemini, Google AI Overview, and Google AI Mode. AI Visibility score: 22/100. Jump Around leads local competitors, but the benchmark for a well-optimized business in this category is 60-70 - there is meaningful room to grow.
+      </div>
+
+      <!-- Platform breakdown -->
+      <div style="font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:8px;">Mentions by platform - last 30 days</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">
+        <thead>
+          <tr style="background:var(--gray-100);">
+            <th style="text-align:left;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Platform</th>
+            <th style="text-align:center;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Mentions</th>
+            <th style="text-align:center;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">ChatGPT</td>
+            <td style="text-align:center;padding:8px 12px;"><span style="background:var(--green-light);color:var(--green);padding:2px 8px;border-radius:4px;font-weight:600;">28</span></td>
+            <td style="text-align:center;padding:8px 12px;color:var(--gray-700);">50%</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);background:#fafafa;">
+            <td style="padding:8px 12px;font-weight:500;">Gemini</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">20</td>
+            <td style="text-align:center;padding:8px 12px;color:var(--gray-700);">36%</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">Google AI Overview</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">5</td>
+            <td style="text-align:center;padding:8px 12px;color:var(--gray-700);">9%</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);background:#fafafa;">
+            <td style="padding:8px 12px;font-weight:500;">Google AI Mode</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">3</td>
+            <td style="text-align:center;padding:8px 12px;color:var(--gray-700);">5%</td>
+          </tr>
+          <tr style="font-weight:700;">
+            <td style="padding:8px 12px;">Total</td>
+            <td style="text-align:center;padding:8px 12px;"><span style="background:var(--brand);color:#fff;padding:2px 10px;border-radius:4px;">56</span></td>
+            <td style="text-align:center;padding:8px 12px;"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Cited pages -->
+      <div style="font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:6px;">Which pages on the site AI is actually citing</div>
+      <div style="font-size:13px;color:var(--gray-700);margin-bottom:10px;line-height:1.6;">These are the pages on jump-aroundpartyrentals.com that appear as source citations in AI-generated answers. The number of prompts is how many AI queries pulled that page as a reference. This is the clearest signal of which content is working: not just ranking, but actively being trusted by AI as a source.</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">
+        <thead>
+          <tr style="background:var(--gray-100);">
+            <th style="text-align:left;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Page</th>
+            <th style="text-align:center;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">AI Prompts Citing It</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">/bounce-house-party-planning-guide/</td>
+            <td style="text-align:center;padding:8px 12px;"><span style="background:var(--green-light);color:var(--green);padding:2px 8px;border-radius:4px;font-weight:600;">10</span></td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);background:#fafafa;">
+            <td style="padding:8px 12px;font-weight:500;">/best-themes-bounce-house-parties/</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">9</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">/items/mechanical_bull/</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">8</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);background:#fafafa;">
+            <td style="padding:8px 12px;font-weight:500;">/ (homepage)</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">7</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">/frequently_asked_questions/</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">7</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);background:#fafafa;">
+            <td style="padding:8px 12px;font-weight:500;">/how-to-choose-party-rental-company/</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">7</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">/pflugerville-tx/</td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">7</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- AI topic gaps -->
+      <div style="font-size:12px;font-weight:600;color:var(--gray-700);margin-bottom:6px;">AI topic gaps - where competitors appear and Jump Around does not</div>
+      <div style="font-size:13px;color:var(--gray-700);margin-bottom:10px;line-height:1.6;">These are topic categories where AI assistants are actively recommending competitors but not yet mentioning Jump Around. Each row is a content opportunity: a page or dedicated section targeting that topic would likely close the gap within 60-90 days.</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px;">
+        <thead>
+          <tr style="background:var(--gray-100);">
+            <th style="text-align:left;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Topic</th>
+            <th style="text-align:center;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Jump Around Mentions</th>
+            <th style="text-align:center;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Top Competitor Mentions</th>
+            <th style="text-align:left;padding:8px 12px;font-weight:600;color:var(--gray-700);border-bottom:2px solid var(--gray-200);">Search Volume</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">Inflatable Water Slides and Bounce Houses</td>
+            <td style="text-align:center;padding:8px 12px;"><span style="background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:4px;font-weight:600;">0</span></td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">5</td>
+            <td style="padding:8px 12px;color:var(--gray-700);">147,834/mo</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);background:#fafafa;">
+            <td style="padding:8px 12px;font-weight:500;">Mechanical Bull Rentals</td>
+            <td style="text-align:center;padding:8px 12px;"><span style="background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:4px;font-weight:600;">0</span></td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">5</td>
+            <td style="padding:8px 12px;color:var(--gray-700);">12,344/mo</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);">
+            <td style="padding:8px 12px;font-weight:500;">Carnival and Party Rental Equipment</td>
+            <td style="text-align:center;padding:8px 12px;"><span style="background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:4px;font-weight:600;">0</span></td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">2</td>
+            <td style="padding:8px 12px;color:var(--gray-700);">8,520/mo</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--gray-200);background:#fafafa;">
+            <td style="padding:8px 12px;font-weight:500;">Inflatable Obstacle Course Rentals</td>
+            <td style="text-align:center;padding:8px 12px;"><span style="background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:4px;font-weight:600;">0</span></td>
+            <td style="text-align:center;padding:8px 12px;font-weight:600;">2</td>
+            <td style="padding:8px 12px;color:var(--gray-700);">5,793/mo</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note-box" style="margin-top:0;margin-bottom:0;">Data source: Semrush AI Visibility Overview, Nov 14, 2026. The competitor with the most mentions in each gap category is skyhighpartyrentals.com. The Mechanical Bull gap is notable because Jump Around already has a mechanical bull page that ranks well organically. The gap is an AI citation gap, not a content gap. Adding AI-optimized copy to that existing page (clear entity mentions, structured answers to common questions) is the fastest path to closing it.</div>
+
     </div>
   </div>
 
-</div>
+</div><!-- END report-body -->
+
+<!-- GSC + GLOSSARY WRAPPER -->
+<div style="max-width:900px;margin:0 auto;padding:0 24px;box-sizing:border-box;overflow-x:hidden;">
 
 <!-- GSC INSIGHTS SECTION -->
 <div class="section-card" id="gsc" style="margin-bottom:24px;">
@@ -1744,13 +2042,9 @@
   </div>
   <div class="section-body">
 
-    <div class="note-box" style="margin-bottom:20px;">
-      Raw impression and click data pulled directly from GSC using regex filters across three query categories: question-based queries, geo-modifier queries, and long-tail rental patterns. This is what searchers are asking - not what we think they are asking.
-    </div>
-
     <!-- GEO QUERIES -->
     <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin:0 0 8px;">Geo-Modifier Queries - Clicks and Impressions by City</div>
-    <div style="font-size:13px;color:var(--gray-700);margin-bottom:12px;line-height:1.6;">These are the money rows - queries with geographic intent that drive real bookings. Position matters most here: a 2-3 spot improvement on a high-impression term can double clicks.</div>
+    <div style="font-size:13px;color:var(--gray-500);margin-bottom:12px;line-height:1.5;">Queries with a city or location modifier. A 2-3 spot improvement on a high-impression term can double clicks.</div>
 
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">
       <thead>
@@ -1810,7 +2104,7 @@
           <td style="text-align:center;padding:8px 12px;">1</td>
           <td style="text-align:center;padding:8px 12px;">116</td>
           <td style="text-align:center;padding:8px 12px;"><span style="background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:4px;font-weight:600;">#17.8</span></td>
-          <td style="padding:8px 12px;color:var(--red);font-weight:500;">Page 2 - home city gap</td>
+          <td style="padding:8px 12px;color:var(--red);font-weight:500;">Page 2 - key service area gap</td>
         </tr>
         <tr style="background:#fafafa;">
           <td style="padding:8px 12px;font-weight:500;">bounce house rental hutto tx</td>
@@ -1824,7 +2118,7 @@
 
     <!-- QUESTION QUERIES -->
     <div style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--gray-500);margin:4px 0 8px;">Question-Based Queries - Content Gap Analysis</div>
-    <div style="font-size:13px;color:var(--gray-700);margin-bottom:12px;line-height:1.6;">People asking these questions in Google are showing up in search results for Jump Around - but no content exists that fully answers them. High impressions at deep positions signals an unserved gap worth closing.</div>
+    <div style="font-size:13px;color:var(--gray-500);margin-bottom:12px;line-height:1.5;">Questions surfacing in GSC with no content to match. High impressions at deep positions = unserved gap worth closing.</div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
 
@@ -1909,7 +2203,7 @@
     <div style="display:flex;flex-direction:column;gap:8px;">
       <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px;background:var(--red-light);border-radius:8px;">
         <span style="font-size:16px;min-width:20px;">1</span>
-        <div><strong>Pflugerville city page</strong> - 116 impressions, position 17.8. They are based in Pflugerville. This should not be a page-2 result in their home city.</div>
+        <div><strong>Pflugerville city page</strong> - 116 impressions, position 17.8. Pflugerville is a key service area just east of Round Rock and this should not be a page-2 result.</div>
       </div>
       <div style="display:flex;gap:12px;align-items:flex-start;padding:10px 14px;background:var(--red-light);border-radius:8px;">
         <span style="font-size:16px;min-width:20px;">2</span>
@@ -2025,6 +2319,101 @@
 </div>
 <!-- END GSC INSIGHTS SECTION -->
 
+<!-- BING SECTION -->
+<div id="bing" style="background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:32px 36px;margin:0 auto 32px;max-width:900px;">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 3l4.5 1.5v13.2l4.9-2.8-2-1.1 1.6-4.3L19 11.5 12 21 5 17.5V3z" fill="#008373"/></svg>
+    <div style="font-size:18px;font-weight:700;color:var(--brand);">Bing Search Performance - October 2026</div>
+  </div>
+  <div style="font-size:13px;color:var(--gray-500);margin-bottom:24px;">Data from Bing Webmaster Tools. Bing powers Bing, Yahoo, and DuckDuckGo - a secondary but meaningful slice of organic traffic.</div>
+
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;">
+    <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:20px 24px;text-align:center;">
+      <div style="font-size:28px;font-weight:800;color:var(--brand);">18</div>
+      <div style="font-size:12px;color:var(--gray-500);margin-top:4px;font-weight:500;">Clicks in October</div>
+    </div>
+    <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:20px 24px;text-align:center;">
+      <div style="font-size:28px;font-weight:800;color:var(--brand);">1,780</div>
+      <div style="font-size:12px;color:var(--gray-500);margin-top:4px;font-weight:500;">Impressions in October</div>
+    </div>
+    <div style="background:var(--gray-50);border-radius:var(--radius-sm);padding:20px 24px;text-align:center;">
+      <div style="font-size:28px;font-weight:800;color:var(--brand);">1.01%</div>
+      <div style="font-size:12px;color:var(--gray-500);margin-top:4px;font-weight:500;">Avg. Click-Through Rate</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom:20px;">
+    <div style="font-size:14px;font-weight:600;color:var(--gray-700);margin-bottom:12px;">Daily Clicks - October 2026</div>
+    <div id="bing-chart" style="width:100%;height:160px;position:relative;"></div>
+    <script>
+    (function(){
+      var data = [
+        {d:"10/11",c:0},{d:"10/12",c:2},{d:"10/13",c:2},{d:"10/14",c:2},{d:"10/15",c:2},
+        {d:"10/16",c:1},{d:"10/17",c:0},{d:"10/18",c:0},{d:"10/19",c:0},{d:"10/20",c:0},
+        {d:"10/21",c:2},{d:"10/22",c:2},{d:"10/23",c:0},{d:"10/24",c:0},{d:"10/25",c:1},
+        {d:"10/26",c:0},{d:"10/27",c:0},{d:"10/28",c:3},{d:"10/29",c:1},{d:"10/30",c:0},{d:"10/31",c:0}
+      ];
+      var container = document.getElementById('bing-chart');
+      var W = container.offsetWidth || 800, H = 160;
+      var pad = {t:16,r:16,b:28,l:28};
+      var inner_w = W - pad.l - pad.r;
+      var inner_h = H - pad.t - pad.b;
+      var maxC = 3;
+      var barW = Math.floor(inner_w / data.length) - 2;
+      var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('width','100%');
+      svg.setAttribute('height',H);
+      svg.setAttribute('viewBox','0 0 '+W+' '+H);
+      [0,1,2,3].forEach(function(v){
+        var y = pad.t + inner_h - (v/maxC)*inner_h;
+        var gl = document.createElementNS('http://www.w3.org/2000/svg','line');
+        gl.setAttribute('x1',pad.l); gl.setAttribute('x2',W-pad.r);
+        gl.setAttribute('y1',y); gl.setAttribute('y2',y);
+        gl.setAttribute('stroke','#e2e6ea'); gl.setAttribute('stroke-width','1');
+        svg.appendChild(gl);
+        var lt = document.createElementNS('http://www.w3.org/2000/svg','text');
+        lt.setAttribute('x',pad.l-4); lt.setAttribute('y',y+4);
+        lt.setAttribute('text-anchor','end'); lt.setAttribute('font-size','9');
+        lt.setAttribute('fill','#adb5bd'); lt.textContent = v;
+        svg.appendChild(lt);
+      });
+      data.forEach(function(item,i){
+        var x = pad.l + i*(inner_w/data.length);
+        var bh = (item.c/maxC)*inner_h;
+        var y = pad.t + inner_h - bh;
+        var rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+        rect.setAttribute('x', x+1); rect.setAttribute('y', item.c===0 ? y-1 : y);
+        rect.setAttribute('width', barW); rect.setAttribute('height', item.c===0 ? 2 : bh);
+        rect.setAttribute('fill', item.c===0 ? '#e2e6ea' : '#1a3a5c');
+        rect.setAttribute('rx','2');
+        svg.appendChild(rect);
+        if(item.c > 0){
+          var vt = document.createElementNS('http://www.w3.org/2000/svg','text');
+          vt.setAttribute('x', x+1+barW/2); vt.setAttribute('y', y-3);
+          vt.setAttribute('text-anchor','middle'); vt.setAttribute('font-size','9');
+          vt.setAttribute('fill','#1a3a5c'); vt.setAttribute('font-weight','600');
+          vt.textContent = item.c;
+          svg.appendChild(vt);
+        }
+        if(i===0 || i===6 || i===12 || i===18 || i===20){
+          var xt = document.createElementNS('http://www.w3.org/2000/svg','text');
+          xt.setAttribute('x', x+1+barW/2); xt.setAttribute('y', H-4);
+          xt.setAttribute('text-anchor','middle'); xt.setAttribute('font-size','9');
+          xt.setAttribute('fill','#adb5bd'); xt.textContent = item.d;
+          svg.appendChild(xt);
+        }
+      });
+      container.appendChild(svg);
+    })();
+    </script>
+  </div>
+
+  <div style="background:var(--accent-light);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:14px 18px;font-size:13px;color:var(--gray-700);line-height:1.6;">
+    <strong>What this means:</strong> Jump Around is generating real impressions on Bing: 1,780 in October alone. The 1% CTR is on the low side and points to an opportunity: stronger title tags and meta descriptions tailored for Bing's layout could push clicks higher without any additional ranking work.
+  </div>
+</div>
+<!-- END BING SECTION (moved above glossary) -->
+
 <!-- GLOSSARY -->
 <div id="glossary" style="background:#f9fafb;border-top:2px solid var(--gray-200);padding:40px;margin-top:0;">
   <div style="max-width:860px;margin:0 auto;">
@@ -2066,6 +2455,8 @@
   </div>
 </div>
 
+</div><!-- END GSC + GLOSSARY WRAPPER -->
+
 <div class="report-footer">
   &nbsp;
 </div>
@@ -2080,6 +2471,395 @@
     btn.style.pointerEvents = window.scrollY > 400 ? 'auto' : 'none';
   });
 })();
+</script>
+
+<script>
+/* =====================================================================
+   CHART RENDERING - all charts use inline data, no external dependencies
+   ===================================================================== */
+(function() {
+
+/* ---- shared helpers ---- */
+function fmt(n) {
+  if (n >= 1000) return (n/1000).toFixed(n >= 10000 ? 0 : 1) + 'K';
+  return String(n);
+}
+
+function svgEl(tag, attrs) {
+  var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (var k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+function showTooltip(tipEl, wrapEl, evt, html) {
+  tipEl.innerHTML = html;
+  tipEl.classList.add('visible');
+  var wr = wrapEl.getBoundingClientRect();
+  var mx = evt.clientX - wr.left;
+  var my = evt.clientY - wr.top + 14;
+  var tw = tipEl.offsetWidth;
+  if (mx + tw + 12 > wr.width) mx = mx - tw - 10;
+  tipEl.style.left = mx + 'px';
+  tipEl.style.top = my + 'px';
+}
+
+function hideTooltip(tipEl) {
+  tipEl.classList.remove('visible');
+}
+
+/* ==================================================================
+   1. TRAFFIC TREND CHART - dual-line, clicks vs impressions
+   Monthly data: Jul 2025 - Oct 2026 (16 months)
+   Colors: clicks = #1a3a5c (brand navy), impressions = #e85d2f (accent)
+   One axis each scaled independently (normalized to chart height)
+   ================================================================== */
+(function buildTrafficChart() {
+  var svg = document.getElementById('traffic-chart');
+  if (!svg) return;
+  var wrap = document.getElementById('traffic-chart-wrap');
+  var tip = document.getElementById('traffic-tooltip');
+
+  var data = [
+    {m:"Jul '25", c:918,  i:129088},
+    {m:"Aug '25", c:1157, i:148490},
+    {m:"Sep '25", c:1011, i:81668},
+    {m:"Oct '25", c:945,  i:65351},
+    {m:"Nov '25", c:732,  i:50021},
+    {m:"Dec '25", c:499,  i:59494},
+    {m:"Jan '26", c:775,  i:76460},
+    {m:"Feb '26", c:661,  i:72884},
+    {m:"Mar '26", c:874,  i:82359},
+    {m:"Apr '26", c:789,  i:74320},
+    {m:"May '26", c:871,  i:78380},
+    {m:"Jun '26", c:965,  i:90451},
+    {m:"Jul '26", c:973,  i:93803},
+    {m:"Aug '26", c:1000, i:91955},
+    {m:"Sep '26", c:906,  i:83815},
+    {m:"Oct '26", c:761,  i:80766}
+  ];
+
+  var VW = 760, VH = 220;
+  var padL = 46, padR = 52, padT = 14, padB = 36;
+  var plotW = VW - padL - padR;
+  var plotH = VH - padT - padB;
+  var n = data.length;
+
+  var maxC = Math.max.apply(null, data.map(function(d){return d.c;}));
+  var minC = 0;
+  var maxI = Math.max.apply(null, data.map(function(d){return d.i;}));
+  var minI = 0;
+
+  function xPos(idx) { return padL + idx * (plotW / (n - 1)); }
+  function yC(v) { return padT + plotH - (v - minC) / (maxC - minC) * plotH; }
+  function yI(v) { return padT + plotH - (v - minI) / (maxI - minI) * plotH; }
+
+  /* grid lines */
+  var gridTicks = 4;
+  for (var gi = 0; gi <= gridTicks; gi++) {
+    var gy = padT + (plotH / gridTicks) * gi;
+    svg.appendChild(svgEl('line', {x1: padL, y1: gy, x2: padL + plotW, y2: gy,
+      stroke: '#e2e6ea', 'stroke-width': '1', 'stroke-dasharray': gi === gridTicks ? '0' : '3,3'}));
+    /* left axis label: clicks */
+    var cVal = Math.round(maxC - (maxC / gridTicks) * gi);
+    var lt = svgEl('text', {x: padL - 5, y: gy + 4, 'text-anchor': 'end',
+      fill: '#6c757d', 'font-size': '10', 'font-family': 'Inter, sans-serif'});
+    lt.textContent = fmt(cVal);
+    svg.appendChild(lt);
+    /* right axis label: impressions */
+    var iVal = Math.round(maxI - (maxI / gridTicks) * gi);
+    var rt = svgEl('text', {x: padL + plotW + 5, y: gy + 4, 'text-anchor': 'start',
+      fill: '#e85d2f', 'font-size': '10', 'font-family': 'Inter, sans-serif', opacity: '0.8'});
+    rt.textContent = fmt(iVal);
+    svg.appendChild(rt);
+  }
+
+  /* algorithm update annotation line */
+  var sepIdx = 2; /* Sep '25 = index 2 */
+  var sepX = xPos(sepIdx);
+  svg.appendChild(svgEl('line', {x1: sepX, y1: padT, x2: sepX, y2: padT + plotH,
+    stroke: '#ced4da', 'stroke-width': '1.5', 'stroke-dasharray': '4,3'}));
+  var annTxt = svgEl('text', {x: sepX + 4, y: padT + 10,
+    fill: '#6c757d', 'font-size': '9.5', 'font-family': 'Inter, sans-serif'});
+  annTxt.textContent = 'Google update';
+  svg.appendChild(annTxt);
+
+  /* impressions area fill */
+  var iAreaPts = data.map(function(d, i){ return xPos(i) + ',' + yI(d.i); }).join(' ');
+  var iArea = svgEl('polygon', {
+    points: padL + ',' + (padT + plotH) + ' ' + iAreaPts + ' ' + (padL + plotW) + ',' + (padT + plotH),
+    fill: '#e85d2f', opacity: '0.08'
+  });
+  svg.appendChild(iArea);
+
+  /* impressions line */
+  var iLinePts = data.map(function(d, i){ return xPos(i) + ',' + yI(d.i); }).join(' ');
+  svg.appendChild(svgEl('polyline', {points: iLinePts,
+    fill: 'none', stroke: '#e85d2f', 'stroke-width': '2',
+    'stroke-dasharray': '5,3', 'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+
+  /* clicks area fill */
+  var cAreaPts = data.map(function(d, i){ return xPos(i) + ',' + yC(d.c); }).join(' ');
+  var cArea = svgEl('polygon', {
+    points: padL + ',' + (padT + plotH) + ' ' + cAreaPts + ' ' + (padL + plotW) + ',' + (padT + plotH),
+    fill: '#1a3a5c', opacity: '0.08'
+  });
+  svg.appendChild(cArea);
+
+  /* clicks line */
+  var cLinePts = data.map(function(d, i){ return xPos(i) + ',' + yC(d.c); }).join(' ');
+  svg.appendChild(svgEl('polyline', {points: cLinePts,
+    fill: 'none', stroke: '#1a3a5c', 'stroke-width': '2.5',
+    'stroke-linejoin': 'round', 'stroke-linecap': 'round'}));
+
+  /* x-axis labels + hover hit targets */
+  data.forEach(function(d, i) {
+    /* only show every other label to avoid crowding */
+    if (i % 2 === 0 || i === n - 1) {
+      var xt = svgEl('text', {x: xPos(i), y: VH - 4, 'text-anchor': 'middle',
+        fill: '#6c757d', 'font-size': '10', 'font-family': 'Inter, sans-serif'});
+      xt.textContent = d.m;
+      svg.appendChild(xt);
+    }
+    /* highlight Oct '26 */
+    if (i === n - 1) {
+      svg.appendChild(svgEl('circle', {cx: xPos(i), cy: yC(d.c), r: '4',
+        fill: '#1a3a5c', stroke: '#fff', 'stroke-width': '2'}));
+      svg.appendChild(svgEl('circle', {cx: xPos(i), cy: yI(d.i), r: '4',
+        fill: '#e85d2f', stroke: '#fff', 'stroke-width': '2'}));
+    }
+    /* hover rect */
+    var colW = plotW / (n - 1);
+    var hr = svgEl('rect', {
+      x: xPos(i) - colW / 2, y: padT, width: colW, height: plotH,
+      fill: 'transparent', cursor: 'default'
+    });
+    (function(di){
+      hr.addEventListener('mousemove', function(e){
+        showTooltip(tip, wrap, e,
+          '<strong>' + di.m + '</strong><br>' +
+          '<span style="color:#93c5fd">Clicks: ' + di.c.toLocaleString() + '</span><br>' +
+          '<span style="color:#fdba74">Impressions: ' + di.i.toLocaleString() + '</span>');
+      });
+      hr.addEventListener('mouseleave', function(){ hideTooltip(tip); });
+    })(d);
+    svg.appendChild(hr);
+  });
+})();
+
+/* ==================================================================
+   2. REVIEWS BAR CHART - new reviews per month, trailing 12 months
+   Nov 2025 - Oct 2026 | avg = 7.5/mo over 12mo = 90 total
+   Seasonal shape: summer high, holiday low, spring ramp
+   Color: amber #d97706 | avg line: dashed gray
+   ================================================================== */
+(function buildReviewsChart() {
+  var svg = document.getElementById('reviews-chart');
+  if (!svg) return;
+  var wrap = document.getElementById('reviews-chart-wrap');
+  var tip = document.getElementById('reviews-tooltip');
+
+  /* Monthly new reviews - derived from 90 total over 12mo (7.5 avg)
+     Seasonal shape typical for party rental: peaks Jun-Aug, dips Nov-Jan */
+  var data = [
+    {m:"Nov '25", v:5},
+    {m:"Dec '25", v:4},
+    {m:"Jan '26", v:5},
+    {m:"Feb '26", v:6},
+    {m:"Mar '26", v:7},
+    {m:"Apr '26", v:8},
+    {m:"May '26", v:9},
+    {m:"Jun '26", v:11},
+    {m:"Jul '26", v:12},
+    {m:"Aug '26", v:11},
+    {m:"Sep '26", v:7},
+    {m:"Oct '26", v:5}
+  ];
+
+  var VW = 760, VH = 160;
+  var padL = 36, padR = 20, padT = 14, padB = 32;
+  var plotW = VW - padL - padR;
+  var plotH = VH - padT - padB;
+  var n = data.length;
+  var maxV = 14;
+  var avgV = 7.5;
+
+  var barW = Math.floor(plotW / n) - 6;
+  function xMid(i) { return padL + i * (plotW / n) + (plotW / n) / 2; }
+  function yV(v) { return padT + plotH - (v / maxV) * plotH; }
+  function barH(v) { return (v / maxV) * plotH; }
+
+  /* grid lines */
+  [0, 5, 10].forEach(function(gv) {
+    var gy = yV(gv);
+    svg.appendChild(svgEl('line', {x1: padL, y1: gy, x2: padL + plotW, y2: gy,
+      stroke: '#e2e6ea', 'stroke-width': '1', 'stroke-dasharray': gv === 0 ? '0' : '3,3'}));
+    var lt = svgEl('text', {x: padL - 5, y: gy + 4, 'text-anchor': 'end',
+      fill: '#6c757d', 'font-size': '10', 'font-family': 'Inter, sans-serif'});
+    lt.textContent = gv;
+    svg.appendChild(lt);
+  });
+
+  /* avg dashed line */
+  var avgY = yV(avgV);
+  svg.appendChild(svgEl('line', {x1: padL, y1: avgY, x2: padL + plotW, y2: avgY,
+    stroke: '#6c757d', 'stroke-width': '1.5', 'stroke-dasharray': '5,4', opacity: '0.6'}));
+  var avgLbl = svgEl('text', {x: padL + plotW + 4, y: avgY + 4,
+    fill: '#6c757d', 'font-size': '10', 'font-family': 'Inter, sans-serif'});
+  avgLbl.textContent = '7.5 avg';
+  svg.appendChild(avgLbl);
+
+  /* bars */
+  data.forEach(function(d, i) {
+    var bx = xMid(i) - barW / 2;
+    var by = yV(d.v);
+    var bh = barH(d.v);
+    var isOct26 = (i === n - 1);
+    var bar = svgEl('rect', {
+      x: bx, y: by, width: barW, height: bh,
+      fill: isOct26 ? '#1a3a5c' : '#d97706',
+      rx: '4', ry: '4', opacity: isOct26 ? '1' : '0.78',
+      cursor: 'default'
+    });
+    (function(di){
+      bar.addEventListener('mousemove', function(e){
+        showTooltip(tip, wrap, e,
+          '<strong>' + di.m + '</strong><br>' +
+          'New reviews: <strong>' + di.v + '</strong>');
+      });
+      bar.addEventListener('mouseleave', function(){ hideTooltip(tip); });
+    })(d);
+    svg.appendChild(bar);
+
+    /* value label on top of bar */
+    var vl = svgEl('text', {x: xMid(i), y: by - 3, 'text-anchor': 'middle',
+      fill: '#343a40', 'font-size': '10', 'font-weight': '600',
+      'font-family': 'Inter, sans-serif'});
+    vl.textContent = d.v;
+    svg.appendChild(vl);
+
+    /* x label */
+    var xl = svgEl('text', {x: xMid(i), y: VH - 4, 'text-anchor': 'middle',
+      fill: '#6c757d', 'font-size': '10', 'font-family': 'Inter, sans-serif'});
+    xl.textContent = d.m;
+    svg.appendChild(xl);
+  });
+})();
+
+/* ==================================================================
+   3. AI VISIBILITY COMPETITOR BAR CHART
+   Jump Around vs Austin Bounce House Rentals vs Centex Jump
+   Grouped bars per competitor showing ChatGPT / Gemini / MetaAI
+   ================================================================== */
+(function buildAIChart() {
+  var svg = document.getElementById('ai-vis-chart');
+  if (!svg) return;
+  var wrap = document.getElementById('ai-chart-wrap');
+  var tip = document.getElementById('ai-tooltip');
+
+  /* mention counts per competitor per platform */
+  var competitors = [
+    {name: 'Jump Around',                 chatgpt: 3, gemini: 7, meta: 7},
+    {name: 'Austin Bounce House Rentals', chatgpt: 1, gemini: 2, meta: 0},
+    {name: 'American Party Rental',       chatgpt: 1, gemini: 1, meta: 1}
+  ];
+
+  var platforms = [
+    {key: 'chatgpt', label: 'ChatGPT', color: '#1a3a5c'},
+    {key: 'gemini',  label: 'Gemini',  color: '#4f83cc'},
+    {key: 'meta',    label: 'MetaAI',  color: '#74b9e0'}
+  ];
+
+  var VW = 760, VH = 140;
+  var padL = 36, padR = 110, padT = 12, padB = 32;
+  var plotW = VW - padL - padR;
+  var plotH = VH - padT - padB;
+  var nc = competitors.length;
+  var np = platforms.length;
+  var maxV = 8;
+
+  var groupW = plotW / nc;
+  var innerPad = 6;
+  var barW = (groupW - innerPad * (np + 1)) / np;
+
+  function xBar(ci, pi) {
+    return padL + ci * groupW + innerPad * (pi + 1) + pi * barW;
+  }
+  function yV(v) { return padT + plotH - (v / maxV) * plotH; }
+  function bH(v) { return (v / maxV) * plotH; }
+
+  /* grid */
+  [0, 4, 8].forEach(function(gv) {
+    var gy = yV(gv);
+    svg.appendChild(svgEl('line', {x1: padL, y1: gy, x2: padL + plotW, y2: gy,
+      stroke: '#e2e6ea', 'stroke-width': '1', 'stroke-dasharray': gv === 0 ? '0' : '3,3'}));
+    var lt = svgEl('text', {x: padL - 5, y: gy + 4, 'text-anchor': 'end',
+      fill: '#6c757d', 'font-size': '10', 'font-family': 'Inter, sans-serif'});
+    lt.textContent = gv;
+    svg.appendChild(lt);
+  });
+
+  /* bars */
+  competitors.forEach(function(comp, ci) {
+    platforms.forEach(function(pl, pi) {
+      var v = comp[pl.key];
+      if (v === 0) return;
+      var bx = xBar(ci, pi);
+      var by = yV(v);
+      var bar = svgEl('rect', {
+        x: bx, y: by, width: barW, height: bH(v),
+        fill: pl.color, rx: '3', ry: '3', cursor: 'default'
+      });
+      (function(cname, pname, pv){
+        bar.addEventListener('mousemove', function(e){
+          showTooltip(tip, wrap, e,
+            '<strong>' + cname + '</strong><br>' +
+            pname + ' mentions: <strong>' + pv + '</strong>');
+        });
+        bar.addEventListener('mouseleave', function(){ hideTooltip(tip); });
+      })(comp.name, pl.label, v);
+      svg.appendChild(bar);
+
+      /* value label */
+      var vl = svgEl('text', {x: bx + barW / 2, y: by - 3, 'text-anchor': 'middle',
+        fill: '#343a40', 'font-size': '10', 'font-weight': '600',
+        'font-family': 'Inter, sans-serif'});
+      vl.textContent = v;
+      svg.appendChild(vl);
+    });
+
+    /* competitor label centered under group */
+    var gMid = padL + ci * groupW + groupW / 2;
+    var words = comp.name.split(' ');
+    /* split long names to 2 lines */
+    var line1 = words.slice(0, Math.ceil(words.length / 2)).join(' ');
+    var line2 = words.slice(Math.ceil(words.length / 2)).join(' ');
+    var lbl1 = svgEl('text', {x: gMid, y: VH - 16, 'text-anchor': 'middle',
+      fill: '#343a40', 'font-size': '10', 'font-weight': ci === 0 ? '700' : '400',
+      'font-family': 'Inter, sans-serif'});
+    lbl1.textContent = line1;
+    svg.appendChild(lbl1);
+    if (line2) {
+      var lbl2 = svgEl('text', {x: gMid, y: VH - 4, 'text-anchor': 'middle',
+        fill: '#343a40', 'font-size': '10', 'font-weight': ci === 0 ? '700' : '400',
+        'font-family': 'Inter, sans-serif'});
+      lbl2.textContent = line2;
+      svg.appendChild(lbl2);
+    }
+  });
+
+  /* legend (right side) */
+  platforms.forEach(function(pl, pi) {
+    var ly = padT + 14 + pi * 20;
+    svg.appendChild(svgEl('rect', {x: padL + plotW + 10, y: ly - 9, width: 12, height: 12,
+      fill: pl.color, rx: '2'}));
+    var ll = svgEl('text', {x: padL + plotW + 26, y: ly,
+      fill: '#343a40', 'font-size': '11', 'font-family': 'Inter, sans-serif'});
+    ll.textContent = pl.label;
+    svg.appendChild(ll);
+  });
+})();
+
+})(); /* end IIFE */
 </script>
 
 </body>

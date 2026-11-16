@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Client Reports - Login</title>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -22,7 +21,6 @@
     width: 100%;
     max-width: 400px;
     box-shadow: 0 4px 24px rgba(0,0,0,0.10);
-    text-align: center;
   }
   .login-logo {
     font-size: 13px;
@@ -31,37 +29,100 @@
     text-transform: uppercase;
     color: #6c757d;
     margin-bottom: 32px;
+    text-align: center;
   }
   .login-heading {
     font-size: 22px;
     font-weight: 700;
     color: #1a1d20;
     margin-bottom: 8px;
+    text-align: center;
   }
   .login-sub {
     font-size: 14px;
     color: #6c757d;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
     line-height: 1.5;
+    text-align: center;
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 6px;
+  }
+  .form-input {
+    width: 100%;
+    font-size: 14px;
+    padding: 11px 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.15s;
+    color: #1a1d20;
+  }
+  .form-input:focus {
+    border-color: #1a3a5c;
+    box-shadow: 0 0 0 3px rgba(26,58,92,0.08);
   }
   .login-btn {
-    display: inline-block;
+    display: block;
+    width: 100%;
     background: #1a3a5c;
     color: #fff;
     font-size: 14px;
-    font-weight: 600;
-    padding: 13px 32px;
+    font-weight: 700;
+    padding: 13px;
     border-radius: 8px;
     border: none;
     cursor: pointer;
-    width: 100%;
+    margin-top: 8px;
     transition: background 0.15s;
   }
   .login-btn:hover { background: #142e4a; }
+  .login-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .error-msg {
+    display: none;
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .error-msg.visible { display: block; }
+  .success-msg {
+    display: none;
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .success-msg.visible { display: block; }
   .login-footer {
-    margin-top: 32px;
+    margin-top: 20px;
     font-size: 12px;
     color: #adb5bd;
+    text-align: center;
+  }
+  .forgot-link {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #1a3a5c;
+    cursor: pointer;
+    text-decoration: underline;
+    background: none;
+    border: none;
   }
 </style>
 </head>
@@ -70,36 +131,179 @@
 <div class="login-card">
   <div class="login-logo">SEO Reporting</div>
   <div class="login-heading">Your Monthly Report</div>
-  <div class="login-sub">Sign in to view your SEO performance report.</div>
-  <button class="login-btn" data-netlify-identity-open="login">Sign In</button>
+  <div class="login-sub">Sign in to view your report.</div>
+
+  <div class="error-msg" id="error-msg"></div>
+  <div class="success-msg" id="success-msg"></div>
+
+  <div id="login-form">
+    <div class="form-group">
+      <label class="form-label" for="email">Email</label>
+      <input class="form-input" type="email" id="email" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="password">Password</label>
+      <input class="form-input" type="password" id="password" placeholder="Password" autocomplete="current-password">
+    </div>
+    <button class="login-btn" id="login-btn" onclick="doLogin()">Sign In</button>
+    <button class="forgot-link" onclick="showForgot()">Forgot password?</button>
+  </div>
+
+  <div id="forgot-form" style="display:none;">
+    <div class="form-group">
+      <label class="form-label" for="forgot-email">Email</label>
+      <input class="form-input" type="email" id="forgot-email" placeholder="you@example.com">
+    </div>
+    <button class="login-btn" id="forgot-btn" onclick="doRecover()">Send Reset Link</button>
+    <button class="forgot-link" onclick="showLogin()">Back to sign in</button>
+  </div>
+
   <div class="login-footer">Access is by invitation only.</div>
 </div>
 
 <script>
-  netlifyIdentity.on('login', function(user) {
-    var roles = (user.app_metadata && user.app_metadata.roles) ? user.app_metadata.roles : [];
+  var IDENTITY_URL = '/.netlify/identity';
 
-    // Route by role
-    if (roles.some(function(r){ return r.startsWith('ers-'); })) {
-      var slug = roles.find(function(r){ return r.startsWith('ers-'); }).replace('ers-', '');
-      window.location.href = '/ers/' + slug + '/';
-    } else if (roles.some(function(r){ return r.startsWith('drs-'); })) {
-      var slug = roles.find(function(r){ return r.startsWith('drs-'); }).replace('drs-', '');
-      window.location.href = '/drs/' + slug + '/';
-    } else if (roles.some(function(r){ return r.startsWith('welcomemat-'); })) {
-      var slug = roles.find(function(r){ return r.startsWith('welcomemat-'); }).replace('welcomemat-', '');
-      window.location.href = '/welcomemat/' + slug + '/';
-    } else if (roles.includes('admin')) {
-      window.location.href = '/admin/';
-    } else {
-      alert('Your account does not have access to any reports. Contact your account manager.');
+  // If already have a valid token in localStorage, try to use it
+  (function() {
+    try {
+      var stored = localStorage.getItem('gotrue.user');
+      if (stored) {
+        var u = JSON.parse(stored);
+        if (u && u.token && u.token.access_token) {
+          routeUser(u);
+        }
+      }
+    } catch(e) {}
+  })();
+
+  function doLogin() {
+    var email = document.getElementById('email').value.trim();
+    var password = document.getElementById('password').value;
+    var btn = document.getElementById('login-btn');
+
+    clearMessages();
+
+    if (!email || !password) {
+      showError('Please enter your email and password.');
+      return;
     }
-  });
 
-  // If already logged in, redirect immediately
-  netlifyIdentity.on('init', function(user) {
-    if (user) {
-      netlifyIdentity.on('login')({ app_metadata: user.app_metadata });
+    btn.disabled = true;
+    btn.textContent = 'Signing in...';
+
+    fetch(IDENTITY_URL + '/token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'grant_type=password&username=' + encodeURIComponent(email) + '&password=' + encodeURIComponent(password)
+    })
+    .then(function(res) { return res.json().then(function(d) { return { status: res.status, data: d }; }); })
+    .then(function(result) {
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+
+      if (result.status === 200 && result.data.access_token) {
+        var token = result.data.access_token;
+        return fetch(IDENTITY_URL + '/user', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(user) {
+          user.token = { access_token: token };
+          try { localStorage.setItem('gotrue.user', JSON.stringify(user)); } catch(e) {}
+          routeUser(user);
+        });
+      } else {
+        var msg = (result.data && (result.data.error_description || result.data.msg)) || 'Invalid email or password.';
+        showError(msg);
+      }
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = 'Sign In';
+      showError('Could not connect. Please try again.');
+    });
+  }
+
+  function routeUser(user) {
+    var roles = (user.app_metadata && user.app_metadata.roles) ? user.app_metadata.roles : [];
+    var rolesLower = roles.map(function(r) { return r.toLowerCase(); });
+
+    if (rolesLower.some(function(r){ return r === 'admin'; })) {
+      window.location.href = '/admin/dashboard.html';
+    } else if (rolesLower.some(function(r){ return r.startsWith('ers-'); })) {
+      var slug = rolesLower.find(function(r){ return r.startsWith('ers-'); }).replace('ers-', '');
+      window.location.href = '/ers/' + slug + '/';
+    } else if (rolesLower.some(function(r){ return r.startsWith('drs-'); })) {
+      var slug = rolesLower.find(function(r){ return r.startsWith('drs-'); }).replace('drs-', '');
+      window.location.href = '/drs/' + slug + '/';
+    } else if (rolesLower.some(function(r){ return r.startsWith('welcomemat-'); })) {
+      var slug = rolesLower.find(function(r){ return r.startsWith('welcomemat-'); }).replace('welcomemat-', '');
+      window.location.href = '/welcomemat/' + slug + '/';
+    } else {
+      showError('Your account does not have access to any reports. Contact your account manager.');
+    }
+  }
+
+  function doRecover() {
+    var email = document.getElementById('forgot-email').value.trim();
+    var btn = document.getElementById('forgot-btn');
+    clearMessages();
+
+    if (!email) { showError('Enter your email address.'); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+
+    fetch(IDENTITY_URL + '/recover', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email })
+    })
+    .then(function() {
+      btn.disabled = false;
+      btn.textContent = 'Send Reset Link';
+      showSuccess('Reset link sent. Check your email.');
+      showLogin();
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = 'Send Reset Link';
+      showError('Could not send reset email. Try again.');
+    });
+  }
+
+  function showForgot() {
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('forgot-form').style.display = 'block';
+    clearMessages();
+  }
+  function showLogin() {
+    document.getElementById('forgot-form').style.display = 'none';
+    document.getElementById('login-form').style.display = 'block';
+  }
+  function showError(msg) {
+    var el = document.getElementById('error-msg');
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+  function showSuccess(msg) {
+    var el = document.getElementById('success-msg');
+    el.textContent = msg;
+    el.classList.add('visible');
+  }
+  function clearMessages() {
+    document.getElementById('error-msg').classList.remove('visible');
+    document.getElementById('success-msg').classList.remove('visible');
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+      if (document.getElementById('forgot-form').style.display !== 'none') {
+        doRecover();
+      } else {
+        doLogin();
+      }
     }
   });
 </script>

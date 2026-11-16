@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - ClearSight Reports</title>
+<script>
+  // No widget -- auth is handled via GoTrue API directly from the login page
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, 'Inter', system-ui, sans-serif;
+    background: #f4f5f7;
+    color: #1a1d20;
+    min-height: 100vh;
+  }
+
+  /* ---- Header ---- */
+  .header {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 0 32px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-brand {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .header-brand span {
+    opacity: 0.55;
+    font-weight: 400;
+    margin-left: 6px;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .header-user {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    opacity: 0.8;
+  }
+  .btn-signout {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-signout:hover { background: rgba(255,255,255,0.22); }
+
+  /* ---- Layout ---- */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px;
+  }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 28px;
+    color: #1a1d20;
+  }
+
+  /* ---- Section cards ---- */
+  .section {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #e5e8ec;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .section-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid #e5e8ec;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1d20;
+  }
+  .section-count {
+    font-size: 12px;
+    color: #6c757d;
+    background: #f4f5f7;
+    border-radius: 20px;
+    padding: 2px 10px;
+    margin-left: 10px;
+    font-weight: 600;
+  }
+  .section-body {
+    padding: 24px;
+  }
+
+  /* ---- Client table ---- */
+  .client-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .client-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6c757d;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e5e8ec;
+  }
+  .client-table td {
+    padding: 12px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #f4f5f7;
+    vertical-align: middle;
+  }
+  .client-table tr:last-child td { border-bottom: none; }
+  .client-table tr:hover td { background: #f9fafb; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge-ers { background: #e8f1ff; color: #1a3a5c; }
+  .badge-drs { background: #fff3e0; color: #b35a00; }
+  .badge-welcomemat { background: #e8f8f0; color: #1a6640; }
+  .badge-admin { background: #f3e8ff; color: #6a1a9a; }
+
+  .btn-view {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a3a5c;
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid #c5d3e0;
+    border-radius: 6px;
+    transition: all 0.15s;
+  }
+  .btn-view:hover {
+    background: #1a3a5c;
+    color: #fff;
+    border-color: #1a3a5c;
+  }
+
+  /* ---- Invite form ---- */
+  .invite-form {
+    display: grid;
+    grid-template-columns: 1fr 220px 160px auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 20px;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #6c757d;
+  }
+  .form-input, .form-select {
+    font-size: 14px;
+    padding: 9px 12px;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a1d20;
+    outline: none;
+    transition: border 0.15s;
+    -webkit-appearance: none;
+  }
+  .form-input:focus, .form-select:focus {
+    border-color: #1a3a5c;
+    box-shadow: 0 0 0 3px rgba(26,58,92,0.08);
+  }
+  .btn-invite {
+    background: #1a3a5c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+    align-self: end;
+  }
+  .btn-invite:hover { background: #142e4a; }
+  .btn-invite:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* Conditional slug field */
+  .slug-group {
+    display: none;
+  }
+  .slug-group.visible {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* ---- Users list ---- */
+  .user-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f4f5f7;
+    gap: 16px;
+  }
+  .user-row:last-child { border-bottom: none; }
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #1a3a5c;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .user-info { flex: 1; min-width: 0; }
+  .user-email {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1d20;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .user-meta {
+    font-size: 12px;
+    color: #6c757d;
+    margin-top: 2px;
+  }
+  .user-roles {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .user-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .btn-sm {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .btn-sm-danger {
+    color: #c0392b;
+    border-color: #e8b4b0;
+  }
+  .btn-sm-danger:hover { background: #c0392b; color: #fff; border-color: #c0392b; }
+  .btn-sm-primary {
+    color: #1a3a5c;
+    border-color: #c5d3e0;
+  }
+  .btn-sm-primary:hover { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
+
+  /* ---- Alerts ---- */
+  .alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .alert.visible { display: block; }
+  .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+  .alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+  .alert-info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+  /* ---- Loading ---- */
+  .loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(26,58,92,0.2);
+    border-top-color: #1a3a5c;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: #6c757d;
+    font-size: 14px;
+  }
+
+  /* ---- Quick stat tiles ---- */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-tile {
+    background: #fff;
+    border: 1px solid #e5e8ec;
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6c757d;
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a3a5c;
+    line-height: 1;
+  }
+
+  /* ---- Gate screen ---- */
+  #gate-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #f4f5f7;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+  }
+  #gate-screen.visible { display: flex; }
+  .gate-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 48px 40px;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+  }
+  .gate-title { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+  .gate-sub { font-size: 14px; color: #6c757d; line-height: 1.6; margin-bottom: 24px; }
+  .btn-login {
+    background: #1a3a5c;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 28px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.15s;
+  }
+  .btn-login:hover { background: #142e4a; }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .invite-form { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Gate: shown when not logged in -->
+<div id="gate-screen">
+  <div class="gate-card">
+    <div class="gate-title">Admin Access Required</div>
+    <div class="gate-sub">Sign in with your admin account to access the dashboard.</div>
+    <button class="btn-login" onclick="window.location.href='/'">Sign In</button>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-brand">
+    ClearSight Reports
+    <span>Admin Dashboard</span>
+  </div>
+  <div class="header-user">
+    <span id="header-email"></span>
+    <button class="btn-signout" onclick="signOut()">Sign Out</button>
+  </div>
+</div>
+
+<!-- Main content -->
+<div class="container">
+
+  <div class="page-title">Dashboard</div>
+
+  <!-- Stat tiles -->
+  <div class="stats-row">
+    <div class="stat-tile">
+      <div class="stat-label">Active Clients</div>
+      <div class="stat-value" id="stat-clients">-</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-label">Total Users</div>
+      <div class="stat-value" id="stat-users">-</div>
+    </div>
+    <div class="stat-tile">
+      <div class="stat-label">Admins</div>
+      <div class="stat-value" id="stat-admins">-</div>
+    </div>
+  </div>
+
+  <!-- Client Reports -->
+  <div class="section">
+    <div class="section-header">
+      <div style="display:flex;align-items:center;">
+        <span class="section-title">Client Reports</span>
+        <span class="section-count" id="client-count">-</span>
+      </div>
+    </div>
+    <div class="section-body" style="padding: 0;">
+      <table class="client-table">
+        <thead>
+          <tr>
+            <th>Client</th>
+            <th>Vertical</th>
+            <th>Role Slug</th>
+            <th>Report Period</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="client-tbody">
+          <!-- Populated by JS -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Invite User -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Invite User</span>
+    </div>
+    <div class="section-body">
+      <div id="invite-alert" class="alert"></div>
+
+      <div class="invite-form" id="invite-form-row">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="invite-email" placeholder="client@company.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Role Type</label>
+          <select class="form-select" id="invite-role-type" onchange="onRoleTypeChange()">
+            <option value="">Select role...</option>
+            <option value="admin">Admin</option>
+            <option value="ers">ERS Client</option>
+            <option value="drs">DRS Client</option>
+            <option value="welcomemat">Welcomemat Client</option>
+          </select>
+        </div>
+        <div class="form-group slug-group" id="slug-group">
+          <label class="form-label">Client Slug</label>
+          <select class="form-select" id="invite-slug">
+            <option value="">Select client...</option>
+          </select>
+        </div>
+        <button class="btn-invite" id="btn-invite" onclick="sendInvite()">Send Invite</button>
+      </div>
+
+      <div style="font-size:12px; color:#6c757d; line-height:1.6;">
+        Invited users receive an email to set their password.
+        Role determines which report they can access.
+        Admins can access this dashboard and all reports.
+      </div>
+    </div>
+  </div>
+
+  <!-- Users List -->
+  <div class="section">
+    <div class="section-header">
+      <div style="display:flex;align-items:center;">
+        <span class="section-title">Users</span>
+        <span class="section-count" id="user-count">-</span>
+      </div>
+      <button class="btn-sm btn-sm-primary" onclick="loadUsers()">Refresh</button>
+    </div>
+    <div class="section-body">
+      <div id="users-alert" class="alert"></div>
+      <div id="users-container">
+        <div class="empty-state">
+          <span class="loading-spinner"></span> Loading users...
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// =====================================================================
+// CONFIGURATION
+// All clients are defined here. Add new clients to this list.
+// =====================================================================
+var CLIENTS = [
+  {
+    name: 'Jump Around Party Rentals',
+    vertical: 'ers',
+    slug: 'jump-around-party-rentals',
+    reportPeriod: 'October 2026',
+    path: '/ers/jump-around-party-rentals/'
+  }
+  // Add more clients here as they are onboarded:
+  // { name: 'Example DRS Client', vertical: 'drs', slug: 'example-client', reportPeriod: 'October 2026', path: '/drs/example-client/' }
+];
+
+// =====================================================================
+// AUTH STATE
+// =====================================================================
+var currentUser = null;
+var identityToken = null;
+
+// Read auth from localStorage (set by the login page's direct GoTrue call)
+(function() {
+  try {
+    var stored = localStorage.getItem('gotrue.user');
+    if (stored) {
+      var u = JSON.parse(stored);
+      if (u && u.token && u.token.access_token) {
+        currentUser = u;
+        identityToken = u.token.access_token;
+        // Show email in header immediately
+        document.getElementById('header-email').textContent = u.email || '';
+        // Run after DOM is ready
+        window.addEventListener('DOMContentLoaded', function() { afterLogin(u); });
+        // If DOM already ready, call now
+        if (document.readyState !== 'loading') { afterLogin(u); }
+        return;
+      }
+    }
+  } catch(e) {}
+  // No valid session -- show gate
+  document.getElementById('gate-screen').classList.add('visible');
+})();
+
+function onLogin(user) {
+  currentUser = user;
+  document.getElementById('header-email').textContent = user.email || '';
+  document.getElementById('gate-screen').classList.remove('visible');
+  afterLogin(user);
+}
+
+function afterLogin(user) {
+  var roles = (user.app_metadata && user.app_metadata.roles) ? user.app_metadata.roles : [];
+  var isAdmin = roles.some(function(r){ return r.toLowerCase() === 'admin'; });
+
+  if (!isAdmin) {
+    showAlert('users-alert', 'info',
+      'Your account does not yet have the admin role assigned. ' +
+      'User management features require the admin role. ' +
+      'Go to app.netlify.com > Identity > click your user > add role "admin", then sign out and back in.');
+  }
+
+  renderClients();
+  buildSlugDropdown();
+  loadUsers();
+}
+
+function signOut() {
+  try { localStorage.removeItem('gotrue.user'); } catch(e) {}
+  window.location.href = '/';
+}
+
+// =====================================================================
+// CLIENTS TABLE
+// =====================================================================
+function renderClients() {
+  var tbody = document.getElementById('client-tbody');
+  var html = '';
+  CLIENTS.forEach(function(c) {
+    html += '<tr>' +
+      '<td><strong>' + esc(c.name) + '</strong></td>' +
+      '<td><span class="badge badge-' + c.vertical + '">' + c.vertical.toUpperCase() + '</span></td>' +
+      '<td><code style="font-size:12px;color:#555;">' + c.vertical + '-' + esc(c.slug) + '</code></td>' +
+      '<td style="color:#6c757d;">' + esc(c.reportPeriod) + '</td>' +
+      '<td><a href="' + esc(c.path) + '" target="_blank" class="btn-view">View Report</a></td>' +
+      '</tr>';
+  });
+  tbody.innerHTML = html;
+  document.getElementById('client-count').textContent = CLIENTS.length;
+  document.getElementById('stat-clients').textContent = CLIENTS.length;
+}
+
+function buildSlugDropdown() {
+  var select = document.getElementById('invite-slug');
+  select.innerHTML = '<option value="">Select client...</option>';
+  CLIENTS.forEach(function(c) {
+    var opt = document.createElement('option');
+    opt.value = c.slug;
+    opt.textContent = c.name + ' (' + c.vertical.toUpperCase() + ')';
+    opt.dataset.vertical = c.vertical;
+    select.appendChild(opt);
+  });
+}
+
+// =====================================================================
+// ROLE TYPE TOGGLE
+// =====================================================================
+function onRoleTypeChange() {
+  var type = document.getElementById('invite-role-type').value;
+  var slugGroup = document.getElementById('slug-group');
+  var slugSelect = document.getElementById('invite-slug');
+
+  if (type === 'ers' || type === 'drs' || type === 'welcomemat') {
+    slugGroup.classList.add('visible');
+    // Filter slug options by vertical
+    Array.from(slugSelect.options).forEach(function(opt) {
+      if (opt.value === '') return;
+      opt.style.display = opt.dataset.vertical === type ? '' : 'none';
+    });
+    slugSelect.value = '';
+  } else {
+    slugGroup.classList.remove('visible');
+  }
+}
+
+// =====================================================================
+// INVITE USER
+// =====================================================================
+function sendInvite() {
+  var email = document.getElementById('invite-email').value.trim();
+  var roleType = document.getElementById('invite-role-type').value;
+  var slug = document.getElementById('invite-slug').value;
+
+  clearAlert('invite-alert');
+
+  if (!email || !email.includes('@')) {
+    showAlert('invite-alert', 'error', 'Please enter a valid email address.');
+    return;
+  }
+  if (!roleType) {
+    showAlert('invite-alert', 'error', 'Please select a role type.');
+    return;
+  }
+  if ((roleType === 'ers' || roleType === 'drs' || roleType === 'welcomemat') && !slug) {
+    showAlert('invite-alert', 'error', 'Please select a client for this role.');
+    return;
+  }
+
+  var role = roleType === 'admin' ? 'admin' : (roleType + '-' + slug);
+
+  if (!identityToken) {
+    showAlert('invite-alert', 'error',
+      'No auth token available. Try signing out and back in. ' +
+      'Note: inviting users via the API requires the admin role to be assigned in the Netlify dashboard first.');
+    return;
+  }
+
+  var btn = document.getElementById('btn-invite');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  // Netlify Identity GoTrue invite endpoint
+  fetch('/.netlify/identity/admin/users', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + identityToken
+    },
+    body: JSON.stringify({
+      email: email,
+      app_metadata: { roles: [role] },
+      send_email: true
+    })
+  })
+  .then(function(res) {
+    return res.json().then(function(data) { return { status: res.status, data: data }; });
+  })
+  .then(function(result) {
+    btn.disabled = false;
+    btn.textContent = 'Send Invite';
+
+    if (result.status === 200 || result.status === 201) {
+      showAlert('invite-alert', 'success',
+        'Invite sent to ' + email + ' with role "' + role + '". ' +
+        'They will receive an email to set their password.');
+      document.getElementById('invite-email').value = '';
+      document.getElementById('invite-role-type').value = '';
+      document.getElementById('slug-group').classList.remove('visible');
+      loadUsers();
+    } else if (result.status === 401 || result.status === 403) {
+      showAlert('invite-alert', 'error',
+        'Permission denied (HTTP ' + result.status + '). ' +
+        'Your account needs the "admin" role in Netlify Identity before the API will accept this. ' +
+        'Go to app.netlify.com > Identity > click your user > add role "admin".');
+    } else if (result.status === 422 && result.data && result.data.msg && result.data.msg.toLowerCase().includes('already registered')) {
+      showAlert('invite-alert', 'error',
+        'That email is already registered. Find the user below and edit their roles instead.');
+    } else {
+      var msg = (result.data && result.data.msg) ? result.data.msg : ('HTTP ' + result.status);
+      showAlert('invite-alert', 'error', 'Invite failed: ' + msg);
+    }
+  })
+  .catch(function(err) {
+    btn.disabled = false;
+    btn.textContent = 'Send Invite';
+    showAlert('invite-alert', 'error', 'Network error: ' + err.message);
+  });
+}
+
+// =====================================================================
+// USERS LIST
+// =====================================================================
+function loadUsers() {
+  if (!identityToken) return;
+
+  var container = document.getElementById('users-container');
+  container.innerHTML = '<div class="empty-state"><span class="loading-spinner"></span> Loading users...</div>';
+
+  fetch('/.netlify/identity/admin/users?per_page=100', {
+    headers: { 'Authorization': 'Bearer ' + identityToken }
+  })
+  .then(function(res) { return res.json(); })
+  .then(function(data) {
+    var users = data.users || [];
+    renderUsers(users);
+  })
+  .catch(function(err) {
+    container.innerHTML = '<div class="empty-state">Could not load users. The admin role must be assigned before the API is accessible.</div>';
+  });
+}
+
+function renderUsers(users) {
+  var container = document.getElementById('users-container');
+  document.getElementById('user-count').textContent = users.length;
+  document.getElementById('stat-users').textContent = users.length;
+
+  var adminCount = users.filter(function(u) {
+    var r = (u.app_metadata && u.app_metadata.roles) ? u.app_metadata.roles : [];
+    return r.some(function(x){ return x.toLowerCase() === 'admin'; });
+  }).length;
+  document.getElementById('stat-admins').textContent = adminCount;
+
+  if (users.length === 0) {
+    container.innerHTML = '<div class="empty-state">No users found.</div>';
+    return;
+  }
+
+  var html = '';
+  users.forEach(function(u) {
+    var roles = (u.app_metadata && u.app_metadata.roles) ? u.app_metadata.roles : [];
+    var initials = (u.email || '?').substring(0, 2).toUpperCase();
+    var confirmedAt = u.confirmed_at ? new Date(u.confirmed_at).toLocaleDateString() : 'Pending';
+    var lastSign = u.last_sign_in_at ? new Date(u.last_sign_in_at).toLocaleDateString() : 'Never';
+
+    var roleBadges = roles.map(function(r) {
+      var cls = r === 'admin' ? 'badge-admin' : (r.startsWith('ers-') ? 'badge-ers' : r.startsWith('drs-') ? 'badge-drs' : 'badge-welcomemat');
+      return '<span class="badge ' + cls + '">' + esc(r) + '</span>';
+    }).join('');
+
+    html += '<div class="user-row">' +
+      '<div class="user-avatar">' + esc(initials) + '</div>' +
+      '<div class="user-info">' +
+        '<div class="user-email">' + esc(u.email) + '</div>' +
+        '<div class="user-meta">Confirmed: ' + confirmedAt + ' &nbsp;|&nbsp; Last login: ' + lastSign + '</div>' +
+      '</div>' +
+      '<div class="user-roles">' + (roleBadges || '<span style="color:#adb5bd;font-size:12px;">No roles</span>') + '</div>' +
+      '<div class="user-actions">' +
+        (!roles.includes('admin') ?
+          '<button class="btn-sm btn-sm-primary" onclick="makeAdmin(' + JSON.stringify(u.id) + ',' + JSON.stringify(u.email) + ',' + JSON.stringify(roles) + ')">Make Admin</button>' : '') +
+        '<button class="btn-sm btn-sm-danger" onclick="confirmDelete(' + JSON.stringify(u.id) + ',' + JSON.stringify(u.email) + ')">Remove</button>' +
+      '</div>' +
+    '</div>';
+  });
+
+  container.innerHTML = html;
+}
+
+function makeAdmin(userId, email, currentRoles) {
+  if (!identityToken) return;
+  if (!confirm('Grant admin role to ' + email + '?')) return;
+
+  var newRoles = currentRoles.includes('admin') ? currentRoles : currentRoles.concat(['admin']);
+
+  fetch('/.netlify/identity/admin/users/' + userId, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + identityToken
+    },
+    body: JSON.stringify({ app_metadata: { roles: newRoles } })
+  })
+  .then(function(res) {
+    if (res.ok) {
+      showAlert('users-alert', 'success', email + ' has been granted the admin role.');
+      loadUsers();
+    } else {
+      res.json().then(function(d) {
+        showAlert('users-alert', 'error', 'Failed to update role: ' + (d.msg || res.status));
+      });
+    }
+  })
+  .catch(function(err) {
+    showAlert('users-alert', 'error', 'Network error: ' + err.message);
+  });
+}
+
+function confirmDelete(userId, email) {
+  if (!identityToken) return;
+  if (!confirm('Remove ' + email + '? This will delete their account and they will lose access.')) return;
+
+  fetch('/.netlify/identity/admin/users/' + userId, {
+    method: 'DELETE',
+    headers: { 'Authorization': 'Bearer ' + identityToken }
+  })
+  .then(function(res) {
+    if (res.ok || res.status === 204) {
+      showAlert('users-alert', 'success', email + ' has been removed.');
+      loadUsers();
+    } else {
+      res.json().then(function(d) {
+        showAlert('users-alert', 'error', 'Failed to remove user: ' + (d.msg || res.status));
+      });
+    }
+  })
+  .catch(function(err) {
+    showAlert('users-alert', 'error', 'Network error: ' + err.message);
+  });
+}
+
+// =====================================================================
+// UTILITIES
+// =====================================================================
+function esc(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showAlert(id, type, msg) {
+  var el = document.getElementById(id);
+  el.className = 'alert alert-' + type + ' visible';
+  el.textContent = msg;
+}
+
+function clearAlert(id) {
+  var el = document.getElementById(id);
+  el.className = 'alert';
+  el.textContent = '';
+}
+</script>
+
+</body>
+</html>
