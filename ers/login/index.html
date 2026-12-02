@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERS - Client Sign In</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #1a3a6b;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-svg {
+      height: 44px;
+      width: auto;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      padding: 48px 44px 44px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .card h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 32px;
+      line-height: 1.5;
+    }
+
+    .error-msg {
+      display: none;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .error-msg.visible { display: block; }
+
+    .success-msg {
+      display: none;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+    .success-msg.visible { display: block; }
+
+    .field { margin-bottom: 20px; }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #374151;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 15px;
+      color: #111827;
+      background: #fff;
+      transition: border-color 0.15s;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: #1a3a6b;
+      box-shadow: 0 0 0 3px rgba(26,58,107,0.08);
+    }
+
+    .btn-signin {
+      width: 100%;
+      padding: 13px;
+      background: #F87014;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.15s;
+    }
+
+    .btn-signin:hover { background: #e06510; }
+    .btn-signin:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .forgot-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #1a3a6b;
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      width: 100%;
+    }
+
+    .help-text {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px;
+      font-size: 12px;
+      color: #9ca3af;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 1500 482" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#ers-clip)">
+          <path d="M240.801 0C107.813 0 0 107.897 0 240.99C0 374.084 107.813 481.981 240.801 481.981C373.79 481.981 481.602 374.084 481.602 240.99C481.602 107.897 373.809 0 240.801 0ZM337.274 379.004H144.309V102.996H334.244V148.809H200.722V213.773H331.557V260.083H200.722V332.58H337.274V379.004Z" fill="#F87014"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M144.309 379.004H337.274V332.58H200.722V260.083H331.557V213.773H200.722V148.809H334.244V102.996H144.309V379.004Z" fill="white"/>
+          <path d="M747.98 0C614.991 0 507.179 107.897 507.179 240.99C507.179 374.084 614.991 481.981 747.98 481.981C880.969 481.981 988.781 374.084 988.781 240.99C988.781 107.897 880.969 0 747.98 0ZM813.674 379.691L752.192 275.399H701.554V379.691H644.265V103.415H782.723C830.674 107.993 865.913 149.801 862.997 195.062C860.938 227.086 840.108 255.276 810.567 268.227L879.31 379.691H813.693H813.674Z" fill="#F87014"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M752.192 275.399L813.674 379.691H813.693H879.31L810.567 268.227C840.108 255.276 860.938 227.086 862.997 195.062C865.913 149.801 830.674 107.993 782.723 103.415H644.265V379.691H701.554V275.399H752.192Z" fill="white"/>
+          <path d="M765.894 149.954C765.894 149.954 702.106 149.61 701.554 150.183V228.497H772.184C791.547 224.664 805.288 207.574 804.926 188.787C804.526 168.321 787.487 150.812 765.914 149.973L765.894 149.954Z" fill="#F87014"/>
+          <path d="M1259.2 0C1126.21 0 1018.4 107.897 1018.4 240.99C1018.4 374.084 1126.21 481.981 1259.2 481.981C1392.19 481.981 1500 374.084 1500 240.99C1500 107.897 1392.19 0 1259.2 0ZM1258.51 384.231C1195.28 384.231 1140.81 341.144 1140.81 295.044H1200C1200 318.599 1224.89 340.82 1264.57 340.82C1290.44 340.82 1321.08 328.708 1321.08 304.466C1321.08 242.879 1149.21 285.279 1149.21 183.961C1149.21 132.807 1191.92 98.4752 1260.21 98.4752C1324.78 98.4752 1368.84 138.872 1368.84 176.218H1311C1308.77 172.918 1302.59 142.553 1255.18 142.553C1230.63 142.553 1204.73 153.654 1204.73 173.853C1204.73 197.561 1229.33 204.561 1247.78 207.841C1278.83 213.391 1317.31 219.457 1344.64 236.108C1365.54 248.83 1378.27 269.753 1378.27 294.682C1378.27 330.692 1356.76 384.211 1258.55 384.211L1258.51 384.231Z" fill="#F87014"/>
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M1140.81 295.044C1140.81 341.144 1195.28 384.231 1258.51 384.231L1258.55 384.211C1356.76 384.211 1378.27 330.692 1378.27 294.682C1378.27 269.753 1365.54 248.83 1344.64 236.108C1318.95 220.456 1283.41 214.158 1253.45 208.849C1251.54 208.509 1249.65 208.174 1247.78 207.841C1229.33 204.561 1204.73 197.561 1204.73 173.853C1204.73 153.654 1230.63 142.553 1255.18 142.553C1296.96 142.553 1306.72 166.127 1309.97 173.989C1310.41 175.05 1310.73 175.825 1311 176.218H1368.84C1368.84 138.872 1324.78 98.4752 1260.21 98.4752C1191.92 98.4752 1149.21 132.807 1149.21 183.961C1149.21 240.892 1203.48 252.446 1251.02 262.569C1288.09 270.462 1321.08 277.485 1321.08 304.466C1321.08 328.708 1290.44 340.82 1264.57 340.82C1224.89 340.82 1200 318.599 1200 295.044H1140.81Z" fill="white"/>
+        </g>
+        <defs><clipPath id="ers-clip"><rect width="1500" height="482" fill="white"/></clipPath></defs>
+      </svg>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h1>Client sign in</h1>
+      <p class="subtitle">Sign in to view your dashboard and monthly reports.</p>
+
+      <div class="error-msg" id="error-msg"></div>
+      <div class="success-msg" id="success-msg"></div>
+
+      <div id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+        </div>
+        <button class="btn-signin" id="login-btn" onclick="doLogin()">Sign in</button>
+        <button class="forgot-link" onclick="showForgot()">Forgot password?</button>
+      </div>
+
+      <div id="forgot-form" style="display:none;">
+        <div class="field">
+          <label for="forgot-email">Email</label>
+          <input type="email" id="forgot-email" placeholder="you@example.com">
+        </div>
+        <button class="btn-signin" id="forgot-btn" onclick="doRecover()">Send Reset Link</button>
+        <button class="forgot-link" onclick="showLogin()">Back to sign in</button>
+      </div>
+
+      <p class="help-text">Need help signing in? Contact your ERS account manager.</p>
+    </div>
+  </main>
+
+  <footer>ERS - Client reporting portal</footer>
+
+  <script>
+    var IDENTITY_URL = '/.netlify/identity';
+
+    // Check for existing session
+    (function() {
+      try {
+        var stored = localStorage.getItem('gotrue.user');
+        if (stored) {
+          var u = JSON.parse(stored);
+          if (u && u.token && u.token.access_token) { routeUser(u); }
+        }
+      } catch(e) {}
+    })();
+
+    function doLogin() {
+      var email = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value;
+      var btn = document.getElementById('login-btn');
+      clearMessages();
+
+      if (!email || !password) { showError('Please enter your email and password.'); return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+
+      fetch(IDENTITY_URL + '/token', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: 'grant_type=password&username=' + encodeURIComponent(email) + '&password=' + encodeURIComponent(password)
+      })
+      .then(function(res) { return res.json().then(function(d) { return { status: res.status, data: d }; }); })
+      .then(function(result) {
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+
+        if (result.status === 200 && result.data.access_token) {
+          var token = result.data.access_token;
+          return fetch(IDENTITY_URL + '/user', {
+            headers: { 'Authorization': 'Bearer ' + token }
+          })
+          .then(function(r) { return r.json(); })
+          .then(function(user) {
+            user.token = { access_token: token };
+            try { localStorage.setItem('gotrue.user', JSON.stringify(user)); } catch(e) {}
+            routeUser(user);
+          });
+        } else {
+          var msg = (result.data && (result.data.error_description || result.data.msg)) || 'That username or password is not correct. Please try again.';
+          showError(msg);
+        }
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.textContent = 'Sign in';
+        showError('Could not connect. Please try again.');
+      });
+    }
+
+    function routeUser(user) {
+      var roles = (user.app_metadata && user.app_metadata.roles) ? user.app_metadata.roles : [];
+      var rolesLower = roles.map(function(r) { return r.toLowerCase(); });
+
+      if (rolesLower.indexOf('admin') > -1) {
+        window.location.href = '/admin/dashboard.html';
+      } else if (rolesLower.some(function(r) { return r.startsWith('ers-'); })) {
+        var slug = rolesLower.find(function(r) { return r.startsWith('ers-'); }).replace('ers-', '');
+        window.location.href = '/ers/' + slug + '/';
+      } else {
+        showError('Your account does not have access to any ERS reports. Contact your account manager.');
+      }
+    }
+
+    function doRecover() {
+      var email = document.getElementById('forgot-email').value.trim();
+      var btn = document.getElementById('forgot-btn');
+      clearMessages();
+      if (!email) { showError('Enter your email address.'); return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      fetch(IDENTITY_URL + '/recover', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email })
+      })
+      .then(function() {
+        btn.disabled = false;
+        btn.textContent = 'Send Reset Link';
+        showSuccess('Reset link sent. Check your email.');
+        showLogin();
+      })
+      .catch(function() {
+        btn.disabled = false;
+        btn.textContent = 'Send Reset Link';
+        showError('Could not send reset email. Try again.');
+      });
+    }
+
+    function showForgot() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('forgot-form').style.display = 'block';
+      clearMessages();
+    }
+    function showLogin() {
+      document.getElementById('forgot-form').style.display = 'none';
+      document.getElementById('login-form').style.display = 'block';
+    }
+    function showError(msg) {
+      var el = document.getElementById('error-msg');
+      el.textContent = msg;
+      el.classList.add('visible');
+    }
+    function showSuccess(msg) {
+      var el = document.getElementById('success-msg');
+      el.textContent = msg;
+      el.classList.add('visible');
+    }
+    function clearMessages() {
+      document.getElementById('error-msg').classList.remove('visible');
+      document.getElementById('success-msg').classList.remove('visible');
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        if (document.getElementById('forgot-form').style.display !== 'none') {
+          doRecover();
+        } else {
+          doLogin();
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>
